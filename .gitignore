@@ -25,3 +25,6 @@ dist-ssr
 
 # Study data: participant results must never go into git (privacy / ethics)
 *.csv
+
+# Local tool settings (contain paths specific to this computer)
+.claude/

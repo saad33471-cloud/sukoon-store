@@ -12,6 +12,8 @@ import { BasketProvider } from './state/BasketContext.jsx'
 import { CheckoutProvider } from './state/CheckoutContext.jsx'
 import { StudyProvider } from './study/StudyProvider.jsx'
 import './study/study.css'
+import './design/conventional.css'
+import { DesignProvider } from './design/DesignProvider.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -23,7 +25,10 @@ createRoot(document.getElementById('root')).render(
         <CheckoutProvider>
           {/* StudyProvider runs usability-study sessions (/study); it records nothing outside a task */}
           <StudyProvider>
-            <App />
+            {/* DesignProvider switches between the low-load store and the conventional baseline */}
+            <DesignProvider>
+              <App />
+            </DesignProvider>
           </StudyProvider>
         </CheckoutProvider>
       </BasketProvider>

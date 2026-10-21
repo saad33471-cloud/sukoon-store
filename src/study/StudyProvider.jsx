@@ -17,7 +17,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { StudyContext } from './studyStore.js'
 import { setTrackHandler } from './track.js'
-import { TASKS, getTask } from './tasks.js'
+import { getTask, currentTasks } from './tasks.js'
 import { computeTaskMetrics, round1 } from './metrics.js'
 import * as storage from './studyStorage.js'
 import { useBasket } from '../state/basketStore.js'
@@ -167,21 +167,26 @@ export function StudyProvider({ children }) {
     setSession((s) => ({ ...s, ...changes }))
   }
 
-  function createSession({ participantId, condition, timeoutMinutes, tlxPerTask }) {
+  // blocks: one part per store, e.g. [{ condition: 'low-load', taskSet: 'A' }, { condition: 'conventional', taskSet: 'B' }]
+  // counterbalanceOrder: 1–4 for within-subjects sessions (see COUNTERBALANCE_ORDERS), null otherwise
+  function createSession({ participantId, blocks, counterbalanceOrder, timeoutMinutes, tlxPerTask }) {
     const created = {
       id: `${participantId}-${Date.now()}`,
       participantId,
-      condition,
+      blocks,
+      counterbalanceOrder,
       timeoutMinutes,
       tlxPerTask,
       createdAt: new Date().toISOString(),
-      stage: 'profile', // profile -> digit-span -> tasks -> tlx -> done
-      taskIndex: 0,
+      // profile -> digit-span -> [ tasks -> tlx -> break ] for each block -> done
+      stage: 'profile',
+      blockIndex: 0,
+      taskIndex: 0, // within the current block
       taskPhase: 'intro', // intro -> running -> (question) -> paas -> (task-tlx)
       profile: null,
       digitSpan: null,
       tasks: [],
-      tlx: null,
+      blockTlx: [], // NASA-TLX for each block (each store)
       events: [],
       activeTask: null,
     }
@@ -205,7 +210,7 @@ export function StudyProvider({ children }) {
   }
 
   function startTask() {
-    const task = TASKS[session.taskIndex]
+    const task = currentTasks(session)[session.taskIndex]
     const now = Date.now()
     // Identical starting point for every participant
     previousItems.current = task.basket // so the setup itself is not logged as basket changes
@@ -231,8 +236,13 @@ export function StudyProvider({ children }) {
       const events = [...s.events, { t: endedAt, taskId: task.id, type: 'task_end', outcome, path: window.location.pathname }]
       const metrics = computeTaskMetrics(events.filter((e) => e.taskId === task.id), task)
       const goalMet = Boolean(current.firstSuccessAt)
+      const block = s.blocks[s.blockIndex]
       const result = {
         taskId: task.id,
+        taskType: task.type,
+        taskSet: block.taskSet,
+        condition: block.condition,
+        blockOrder: s.blockIndex + 1,
         order: s.taskIndex + 1,
         outcome,
         startedAt: current.startedAt,
@@ -288,12 +298,31 @@ export function StudyProvider({ children }) {
     update({ taskPhase: 'paas' })
   }
 
+  // After a block: a break before the next store, or the end of the session
+  function afterBlock(s) {
+    return s.blockIndex + 1 < s.blocks.length
+      ? { ...s, stage: 'break', blockIndex: s.blockIndex + 1, taskIndex: 0, taskPhase: 'intro' }
+      : { ...s, stage: 'done' }
+  }
+
   function nextTaskOrStage() {
-    setSession((s) =>
-      s.taskIndex + 1 < TASKS.length
-        ? { ...s, taskIndex: s.taskIndex + 1, taskPhase: 'intro' }
-        : { ...s, stage: s.tlxPerTask ? 'done' : 'tlx' },
-    )
+    setSession((s) => {
+      if (s.taskIndex + 1 < currentTasks(s).length) return { ...s, taskIndex: s.taskIndex + 1, taskPhase: 'intro' }
+      return s.tlxPerTask ? afterBlock(s) : { ...s, stage: 'tlx' }
+    })
+  }
+
+  // NASA-TLX for the block just finished (one per store)
+  function recordBlockTlx(values) {
+    setSession((s) => {
+      const blockTlx = [...s.blockTlx]
+      blockTlx[s.blockIndex] = values
+      return afterBlock({ ...s, blockTlx })
+    })
+  }
+
+  function startNextBlock() {
+    update({ stage: 'tasks' })
   }
 
   function recordPaas(value) {
@@ -320,6 +349,8 @@ export function StudyProvider({ children }) {
     recordAnswer,
     recordPaas,
     recordTaskTlx,
+    recordBlockTlx,
+    startNextBlock,
   }
 
   return <StudyContext.Provider value={value}>{children}</StudyContext.Provider>

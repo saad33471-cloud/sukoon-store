@@ -4,7 +4,7 @@
 // The researcher can always step out with the small link at the bottom; the session can be resumed.
 import { Link, Navigate } from 'react-router-dom'
 import { useStudy } from './studyStore.js'
-import { TASKS, getTask } from './tasks.js'
+import { getTask, currentTasks } from './tasks.js'
 import ProfileForm from './screens/ProfileForm.jsx'
 import DigitSpan from './screens/DigitSpan.jsx'
 import { TaskIntro, TaskQuestion, PaasScale, NasaTlx } from './screens/TaskScreens.jsx'
@@ -13,6 +13,8 @@ import { usePageTitle } from '../hooks/usePageTitle.js'
 
 function Screen({ session, study }) {
   const { stage, taskIndex, taskPhase } = session
+  const twoParts = session.blocks.length > 1
+  const part = twoParts ? `Part ${session.blockIndex + 1} · ` : ''
 
   if (stage === 'profile') {
     return <ProfileForm onDone={(profile) => study.update({ profile, stage: 'digit-span' })} />
@@ -21,9 +23,11 @@ function Screen({ session, study }) {
     return <DigitSpan onDone={(digitSpan) => study.update({ digitSpan, stage: 'tasks' })} />
   }
   if (stage === 'tasks') {
-    if (taskPhase === 'intro') return <TaskIntro index={taskIndex} onStart={study.startTask} />
+    if (taskPhase === 'intro') {
+      return <TaskIntro tasks={currentTasks(session)} index={taskIndex} part={part} onStart={study.startTask} />
+    }
     if (taskPhase === 'running') {
-      const task = TASKS[taskIndex]
+      const task = currentTasks(session)[taskIndex]
       return (
         <>
           <h1>Task {taskIndex + 1} is still running</h1>
@@ -40,7 +44,22 @@ function Screen({ session, study }) {
     if (taskPhase === 'task-tlx') return <NasaTlx title="About the task you just did" onDone={study.recordTaskTlx} />
   }
   if (stage === 'tlx') {
-    return <NasaTlx title="Thinking about all the tasks together" onDone={(tlx) => study.update({ tlx, stage: 'done' })} />
+    const title = twoParts ? `Thinking about the shop in part ${session.blockIndex + 1}` : 'Thinking about all the tasks together'
+    // key: a fresh, empty questionnaire for each part
+    return <NasaTlx key={session.blockIndex} title={title} onDone={study.recordBlockTlx} />
+  }
+  if (stage === 'break') {
+    return (
+      <>
+        <h1>Well done – part {session.blockIndex} is finished</h1>
+        <p className="study-big">Please take a short break. Have some water if you like.</p>
+        <p className="study-big">
+          In part {session.blockIndex + 1} you will do similar tasks in a shop that <strong>looks different</strong>.
+          Just do your best, the same as before.
+        </p>
+        <Button onClick={study.startNextBlock}>Start part {session.blockIndex + 1}</Button>
+      </>
+    )
   }
   return (
     <>

@@ -11,8 +11,16 @@ import { buyAgainProductIds } from '../data/pastOrders.js'
 import SearchBox from '../components/SearchBox.jsx'
 import ProductList from '../components/ProductList.jsx'
 import { usePageTitle } from '../hooks/usePageTitle.js'
+import { useDesign } from '../design/designStore.js'
+import ConventionalHome from '../design/ConventionalHome.jsx'
 
 export default function Home() {
+  const { design } = useDesign()
+  if (design === 'conventional') return <ConventionalHome />
+  return <LowLoadHome />
+}
+
+function LowLoadHome() {
   usePageTitle(null)
   const buyAgain = buyAgainProductIds(4).map(getProduct).filter(Boolean)
 

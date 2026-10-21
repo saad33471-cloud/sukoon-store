@@ -26,8 +26,8 @@ export const PRODUCTS = [
   { id: 'besan-1kg', category: 'flour-rice-daal', name: 'Besan (gram flour)', size: '1 kg pack', price: 360, emoji: '🌾', keywords: ['besan', 'gram flour', 'pakora', 'flour'], description: 'Gram flour for pakoras and kadhi.' },
 
   // Cooking oil, ghee and spices
-  { id: 'oil-5l', category: 'oil-ghee-spices', name: 'Cooking oil', size: '5 litre bottle', price: 2750, emoji: '🫗', keywords: ['oil', 'tail', 'cooking oil', 'canola', 'sunflower'], description: 'Light cooking oil for everyday frying and cooking.' },
   { id: 'oil-1l', category: 'oil-ghee-spices', name: 'Cooking oil', size: '1 litre pouch', price: 580, emoji: '🫗', keywords: ['oil', 'tail', 'cooking oil', 'canola', 'sunflower'], description: 'Light cooking oil in a smaller, easy-to-pour pouch.' },
+  { id: 'oil-5l', category: 'oil-ghee-spices', name: 'Cooking oil', size: '5 litre bottle', price: 2750, emoji: '🫗', keywords: ['oil', 'tail', 'cooking oil', 'canola', 'sunflower'], description: 'Light cooking oil for everyday frying and cooking.' },
   { id: 'ghee-1kg', category: 'oil-ghee-spices', name: 'Banaspati ghee', size: '1 kg tin', price: 590, emoji: '🧈', keywords: ['ghee', 'banaspati', 'cooking fat'], description: 'Vegetable ghee for parathas and traditional cooking.' },
   { id: 'salt-800g', category: 'oil-ghee-spices', name: 'Iodised salt', size: '800 g pack', price: 70, emoji: '🧂', keywords: ['salt', 'namak'], description: 'Fine iodised table salt.' },
   { id: 'chilli-200g', category: 'oil-ghee-spices', name: 'Red chilli powder', size: '200 g pack', price: 330, emoji: '🌶️', keywords: ['chilli', 'chili', 'mirch', 'lal mirch', 'spice', 'masala'], description: 'Ground red chilli for everyday cooking.' },

@@ -2,7 +2,6 @@
 import { useState } from 'react'
 import Button from '../../components/Button.jsx'
 import RadioCard from '../../components/RadioCard.jsx'
-import { TASKS } from '../tasks.js'
 import { PAAS_LABELS, TLX_ITEMS } from '../questionnaires.js'
 
 // The task card: also shown again from the task bar ("Show the task again")
@@ -25,11 +24,12 @@ export function TaskCard({ task }) {
   )
 }
 
-export function TaskIntro({ index, onStart }) {
-  const task = TASKS[index]
+// part: "Part 1 · " when the session has two stores, otherwise empty
+export function TaskIntro({ tasks, index, part, onStart }) {
+  const task = tasks[index]
   return (
     <>
-      <p className="study-progress">Task {index + 1} of {TASKS.length}</p>
+      <p className="study-progress">{part}Task {index + 1} of {tasks.length}</p>
       <h1>{task.title}</h1>
       <TaskCard task={task} />
       <p>

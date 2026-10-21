@@ -9,14 +9,18 @@ import { Link } from 'react-router-dom'
 import Button from './Button.jsx'
 import { formatPrice } from '../utils/format.js'
 import './ProductCard.css'
+import { useFeature } from '../design/designStore.js'
+import { showToast } from '../design/toast.js'
 
 export default function ProductCard({ product, quantityInBasket = 0, onAdd }) {
   const [busy, setBusy] = useState(false)
+  const toastFeedback = useFeature('toastFeedback') // conventional: a 3-second toast instead
 
   async function handleAdd() {
     setBusy(true)
     try {
       await onAdd?.(product)
+      if (toastFeedback) showToast(`✓ ${product.name} added to basket`)
     } finally {
       setBusy(false)
     }
@@ -48,7 +52,7 @@ export default function ProductCard({ product, quantityInBasket = 0, onAdd }) {
 
       {/* role="status" makes screen readers announce the change. The message stays (no 3-second toast). */}
       <p role="status" className="product-card__status">
-        {quantityInBasket > 0 && (
+        {quantityInBasket > 0 && !toastFeedback && (
           <span className="product-card__added">✓ {quantityInBasket} in your basket</span>
         )}
       </p>

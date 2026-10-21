@@ -3,12 +3,12 @@
 // No timer is shown: visible time pressure would itself add load.
 import { useEffect, useState } from 'react'
 import { useStudy } from './studyStore.js'
-import { TASKS, getTask } from './tasks.js'
+import { TASKS_PER_BLOCK, getTask } from './tasks.js'
 import { TaskCard } from './screens/TaskScreens.jsx'
 import Button from '../components/Button.jsx'
 
 export default function StudyTaskBar() {
-  const { activeTask, endTask } = useStudy()
+  const { session, activeTask, endTask } = useStudy()
   const [showTask, setShowTask] = useState(false)
   const [confirmStop, setConfirmStop] = useState(false)
 
@@ -21,13 +21,14 @@ export default function StudyTaskBar() {
 
   if (!activeTask) return null
   const task = getTask(activeTask.taskId)
-  const number = TASKS.indexOf(task) + 1
+  const number = Number(task.type.slice(1))
+  const part = session.blocks.length > 1 ? `Part ${session.blockIndex + 1} · ` : ''
 
   return (
     <div data-study-ui className="study-bar" role="region" aria-label="Study task">
       <div className="container study-bar__row">
         <p className="study-bar__task">
-          <strong>Task {number} of {TASKS.length}:</strong> {task.short}
+          <strong>{part}Task {number} of {TASKS_PER_BLOCK}:</strong> {task.short}
         </p>
         {confirmStop ? (
           <div className="study-bar__buttons">

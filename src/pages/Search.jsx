@@ -9,12 +9,15 @@ import { searchProducts, matchCategories } from '../utils/search.js'
 import SearchBox from '../components/SearchBox.jsx'
 import ProductList from '../components/ProductList.jsx'
 import Pagination from '../components/Pagination.jsx'
-import { paginate } from '../utils/paginate.js'
+import { paginate, PAGE_SIZE, DENSE_PAGE_SIZE } from '../utils/paginate.js'
+import { useFeature } from '../design/designStore.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 
 export default function Search() {
   const [params] = useSearchParams()
   const query = (params.get('q') ?? '').trim()
+  const pageSize = useFeature('denseGrid') ? DENSE_PAGE_SIZE : PAGE_SIZE
+  const headerSearch = useFeature('iconNav') // the conventional header has its own small search box
   usePageTitle(query ? `Search: ${query}` : 'Search')
 
   const results = query ? searchProducts(query) : []
@@ -28,14 +31,14 @@ export default function Search() {
       track('search', { query, results: results.length })
     }
   }, [query, results.length])
-  const { pageItems, currentPage, pageCount, from, to } = paginate(results, Number(params.get('page')) || 1)
+  const { pageItems, currentPage, pageCount, from, to } = paginate(results, Number(params.get('page')) || 1, pageSize)
 
   return (
     <>
       <h1>{query ? `Results for "${query}"` : 'Search'}</h1>
 
       {/* key={query} resets the box when a new search loads */}
-      <SearchBox key={query} initialQuery={query} />
+      {!headerSearch && <SearchBox key={query} initialQuery={query} />}
 
       {categoryMatches.length > 0 && (
         <p className="category-shortcut">

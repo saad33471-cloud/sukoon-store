@@ -11,6 +11,8 @@ import Button from '../components/Button.jsx'
 import QuantityStepper from '../components/QuantityStepper.jsx'
 import NotFound from './NotFound.jsx'
 import { usePageTitle } from '../hooks/usePageTitle.js'
+import { useFeature } from '../design/designStore.js'
+import { showToast } from '../design/toast.js'
 
 export default function Product() {
   const { id } = useParams()
@@ -19,6 +21,7 @@ export default function Product() {
 
   const { items, add } = useBasket()
   const [quantity, setQuantity] = useState(1)
+  const toastFeedback = useFeature('toastFeedback')
 
   if (!product) return <NotFound />
 
@@ -47,12 +50,18 @@ export default function Product() {
           <div className="product-detail__buy">
             <p className="product-detail__label" id="qty-label">How many?</p>
             <QuantityStepper value={quantity} onChange={setQuantity} label="Quantity" />
-            <Button fullWidth onClick={() => add(product.id, quantity)}>
+            <Button
+              fullWidth
+              onClick={() => {
+                add(product.id, quantity)
+                if (toastFeedback) showToast(`✓ ${quantity} × ${product.name} added to basket`)
+              }}
+            >
               Add {quantity > 1 ? `${quantity} ` : ''}to basket · {formatPrice(product.price * quantity)}
             </Button>
 
             <div role="status">
-              {inBasket > 0 && (
+              {inBasket > 0 && !toastFeedback && (
                 <p className="product-detail__added">
                   ✓ You have {inBasket} in your basket. <Link to="/basket">Go to basket</Link>
                 </p>

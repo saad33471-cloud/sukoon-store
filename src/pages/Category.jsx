@@ -6,7 +6,8 @@ import { getCategory, productsInCategory } from '../data/catalogue.js'
 import Breadcrumb from '../components/Breadcrumb.jsx'
 import ProductList from '../components/ProductList.jsx'
 import Pagination from '../components/Pagination.jsx'
-import { paginate } from '../utils/paginate.js'
+import { paginate, PAGE_SIZE, DENSE_PAGE_SIZE } from '../utils/paginate.js'
+import { useFeature } from '../design/designStore.js'
 import NotFound from './NotFound.jsx'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 
@@ -14,12 +15,13 @@ export default function Category() {
   const { slug } = useParams()
   const [params] = useSearchParams()
   const category = getCategory(slug)
+  const pageSize = useFeature('denseGrid') ? DENSE_PAGE_SIZE : PAGE_SIZE
   usePageTitle(category?.name ?? 'Page not found')
 
   if (!category) return <NotFound />
 
   const products = productsInCategory(slug)
-  const { pageItems, currentPage, pageCount, from, to } = paginate(products, Number(params.get('page')) || 1)
+  const { pageItems, currentPage, pageCount, from, to } = paginate(products, Number(params.get('page')) || 1, pageSize)
 
   return (
     <>

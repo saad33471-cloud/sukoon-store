@@ -32,7 +32,11 @@ export function resultsCsv(sessions) {
       const task = getTask(r.taskId)
       rows.push({
         participant_id: s.participantId,
-        condition: s.condition,
+        condition: r.condition,
+        counterbalance_order: s.counterbalanceOrder,
+        block_order: r.blockOrder,
+        task_set: r.taskSet,
+        task_type: r.taskType, // T1–T4: pairs the A and B versions for within-subjects comparison
         session_started: s.createdAt,
         age_band: p.ageBand,
         online_shopping: p.onlineShopping,
@@ -66,7 +70,7 @@ export function resultsCsv(sessions) {
         paas_effort_1to9: r.paas,
         load_band: loadBand(r, task.expertSeconds),
         ...tlxColumns('task_tlx_', r.tlx),
-        ...tlxColumns('session_tlx_', s.tlx),
+        ...tlxColumns('block_tlx_', s.blockTlx?.[r.blockOrder - 1]), // workload for this store (part)
       })
     }
   }
@@ -77,12 +81,13 @@ export function eventsCsv(sessions) {
   const rows = []
   for (const s of sessions) {
     const starts = {}
+    const conditionOf = Object.fromEntries(s.tasks.map((r) => [r.taskId, r.condition]))
     for (const e of s.events) {
       if (e.type === 'task_start') starts[e.taskId] = e.t
       const { t, taskId, type, path, ...detail } = e
       rows.push({
         participant_id: s.participantId,
-        condition: s.condition,
+        condition: conditionOf[taskId] ?? '',
         task_id: taskId,
         ms_since_task_start: starts[taskId] !== undefined ? t - starts[taskId] : '',
         time: new Date(t).toISOString(),

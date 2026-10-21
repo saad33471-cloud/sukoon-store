@@ -1,0 +1,140 @@
+/* Styles for the shop pages and their small helpers. Uses only tokens.css variables. */
+
+/* Breadcrumb: Home › Category › Product */
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+}
+.breadcrumb li + li::before { content: '›'; margin-right: var(--space-1); color: var(--color-text-muted); }
+.breadcrumb a { display: inline-block; padding: var(--space-1) 0; }
+.breadcrumb [aria-current='page'] { font-weight: 700; }
+
+/* Search box */
+.search { margin: var(--space-2) 0 var(--space-3); }
+.search__label { display: block; font-weight: 700; margin-bottom: var(--space-1); }
+.search__row { display: flex; gap: var(--space-2); max-width: 48rem; }
+.search__input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--target-min);
+  padding: 0 var(--space-2);
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+.search__input::placeholder { color: var(--color-text-muted); }
+.search__suggestions {
+  max-width: 48rem;
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+.search__suggestions-title { margin: 0 0 var(--space-1); font-weight: 700; }
+.search__suggestions ul { list-style: none; margin: 0; padding: 0; }
+.search__suggestions a { display: block; padding: var(--space-1) 0; }
+
+/* Home page sections */
+.section { margin-top: var(--space-4); }
+.section:first-of-type { margin-top: var(--space-3); } /* first section sits closer to the search box */
+.section__intro { color: var(--color-text-muted); }
+
+/* Category tiles: icon + text label, big targets */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.category-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 4.5rem; /* 72px: still above the 56px minimum, keeps all 6 categories on a laptop screen */
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.category-tile:hover { background: var(--color-accent-soft); text-decoration: underline; }
+.category-tile__icon { font-size: 2.5rem; line-height: 1; }
+
+/* "Showing 1–8 of 12" */
+.result-count { font-weight: 700; }
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-4);
+}
+
+/* Quantity stepper: [ − ] 2 [ + ] */
+.stepper { display: inline-flex; align-items: center; gap: var(--space-1); }
+.stepper__btn { font-size: 1.75rem; padding: 0; }
+.stepper__value { min-width: 3rem; text-align: center; font-size: var(--font-size-price); font-weight: 700; }
+
+/* Product page: picture left, details right; stacks on narrow screens */
+.product-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  margin-top: var(--space-2);
+}
+@media (max-width: 50rem) {
+  .product-detail { grid-template-columns: 1fr; }
+}
+.product-detail__image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 9rem;
+}
+.product-detail__size { font-size: var(--font-size-body); color: var(--color-text-muted); margin-top: calc(-1 * var(--space-1)); }
+.product-detail__price { font-size: var(--font-size-h2); font-weight: 700; }
+.product-detail__buy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+.product-detail__label { font-weight: 700; margin: 0; }
+.product-detail__added {
+  margin: 0;
+  padding: var(--space-2);
+  background: var(--color-success-bg);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+
+/* Friendly empty state (no search results etc.) */
+.empty-state {
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* "Looking for a whole category? → Cleaning and laundry" on the search page */
+.category-shortcut { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.category-shortcut__link { font-weight: 700; display: inline-block; padding: var(--space-1) 0; }

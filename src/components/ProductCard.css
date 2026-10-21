@@ -1,0 +1,67 @@
+/* A card with a clear border so each product has a visible boundary (strategy §3). */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.product-card__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.product-card__link:hover .product-card__name { text-decoration: underline; }
+
+.product-card__image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--color-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.product-card__image img { width: 100%; height: 100%; object-fit: contain; }
+.product-card__emoji { font-size: 4.5rem; line-height: 1; }
+
+.product-card__name {
+  margin: 0;
+  font-size: var(--font-size-body);
+  line-height: 1.35;
+}
+.product-card__size {
+  display: block;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.product-card__price {
+  margin: 0;
+  font-size: var(--font-size-price);
+  font-weight: 700;
+}
+
+/* Reserve the line so the layout doesn't jump when the message appears */
+.product-card__status { margin: 0; min-height: 2.75rem; }
+.product-card__added {
+  display: block;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-success-bg);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+
+/* Grid for lists of cards: never more than 4 across (strategy §2: 6–8 products per page) */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

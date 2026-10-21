@@ -1,0 +1,109 @@
+// CSV export for analysis in Excel, SPSS, R or Python.
+//   results.csv - one row per participant per task, with their profile, digit span, measures and ratings
+//   events.csv  - every logged event, for detailed behaviour analysis
+import { getTask } from './tasks.js'
+import { errorCount, loadBand } from './metrics.js'
+import { TLX_ITEMS, rawTlx } from './questionnaires.js'
+
+function cell(value) {
+  if (value === null || value === undefined) return ''
+  const text = String(value)
+  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
+}
+
+function toCsv(rows) {
+  if (rows.length === 0) return ''
+  const headers = Object.keys(rows[0])
+  return [headers.join(','), ...rows.map((row) => headers.map((h) => cell(row[h])).join(','))].join('\n')
+}
+
+function tlxColumns(prefix, tlx) {
+  const columns = {}
+  for (const item of TLX_ITEMS) columns[`${prefix}${item.id}`] = tlx?.[item.id] ?? null
+  columns[`${prefix}raw`] = tlx ? rawTlx(tlx) : null
+  return columns
+}
+
+export function resultsCsv(sessions) {
+  const rows = []
+  for (const s of sessions) {
+    const p = s.profile ?? {}
+    for (const r of s.tasks) {
+      const task = getTask(r.taskId)
+      rows.push({
+        participant_id: s.participantId,
+        condition: s.condition,
+        session_started: s.createdAt,
+        age_band: p.ageBand,
+        online_shopping: p.onlineShopping,
+        computer_use: p.computerUse,
+        reading_glasses: p.readingGlasses,
+        confidence_1to5: p.confidence,
+        motivation_mean_1to5: p.motivationMean,
+        digit_span_forward: s.digitSpan?.forward ?? null,
+        digit_span_backward: s.digitSpan?.backward ?? null,
+        task_id: r.taskId,
+        task_order: r.order,
+        outcome: r.outcome,
+        success: r.success ? 1 : 0,
+        duration_s: r.durationS,
+        time_to_success_s: r.timeToSuccessS,
+        expert_benchmark_s: task.expertSeconds,
+        errors_total: errorCount(r),
+        form_error_events: r.formErrorEvents,
+        field_error_events: r.fieldErrorEvents,
+        wrong_items_added: r.wrongItemsAdded,
+        back_navigations: r.backNavigations,
+        clicks: r.clicks,
+        page_views: r.pageViews,
+        searches: r.searches,
+        searches_no_results: r.searchesWithNoResults,
+        idle_periods_over_10s: r.idlePeriods,
+        longest_idle_s: r.longestIdleS,
+        rage_clicks: r.rageClicks,
+        answer: r.answer,
+        answer_correct: r.answerCorrect === null ? null : r.answerCorrect ? 1 : 0,
+        paas_effort_1to9: r.paas,
+        load_band: loadBand(r, task.expertSeconds),
+        ...tlxColumns('task_tlx_', r.tlx),
+        ...tlxColumns('session_tlx_', s.tlx),
+      })
+    }
+  }
+  return toCsv(rows)
+}
+
+export function eventsCsv(sessions) {
+  const rows = []
+  for (const s of sessions) {
+    const starts = {}
+    for (const e of s.events) {
+      if (e.type === 'task_start') starts[e.taskId] = e.t
+      const { t, taskId, type, path, ...detail } = e
+      rows.push({
+        participant_id: s.participantId,
+        condition: s.condition,
+        task_id: taskId,
+        ms_since_task_start: starts[taskId] !== undefined ? t - starts[taskId] : '',
+        time: new Date(t).toISOString(),
+        type,
+        page: path,
+        detail: Object.keys(detail).length ? JSON.stringify(detail) : '',
+      })
+    }
+  }
+  return toCsv(rows)
+}
+
+// Gives the researcher a file to save (on the researcher's own computer; nothing is uploaded)
+export function downloadCsv(filename, text) {
+  const blob = new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }) // BOM so Excel reads it correctly
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  URL.revokeObjectURL(url)
+}

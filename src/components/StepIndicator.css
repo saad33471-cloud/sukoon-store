@@ -1,0 +1,66 @@
+.steps { margin: var(--space-3) 0; }
+
+/* Steps sit in a row joined by a line; each has a numbered circle AND a written label. */
+.steps__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.steps__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+/* The connecting line between steps */
+.steps__item + .steps__item::before {
+  content: '';
+  width: 2.5rem;
+  height: var(--border-width);
+  background: var(--color-border);
+  margin-right: var(--space-1);
+}
+
+.steps__marker {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  flex-shrink: 0;
+}
+
+/* Done: ticked and filled. Current: accent ring + underline. To do: plain outline.
+   Each state differs in shape/symbol too, not only colour (strategy §3). */
+.steps__item--done .steps__marker {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
+}
+.steps__item--done { color: var(--color-text); }
+
+.steps__item--current { color: var(--color-text); }
+.steps__item--current .steps__marker {
+  border-width: 4px;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+.steps__item--current .steps__label {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+}
+
+.steps__heading { margin: var(--space-3) 0 var(--space-2); }
+.steps__count {
+  display: block;
+  font-size: var(--font-size-body);
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,41 @@
+/*
+  Design tokens: every size, colour and spacing value lives here, once.
+  Each value traces to the design strategy so it can be cited in the thesis.
+  Phase 2 will extend this file; components should only ever use these variables.
+*/
+:root {
+  /* Typography (strategy §3: body ≥ 18px, prefer 20px; line height 1.5–1.6) */
+  --font-family: 'Atkinson Hyperlegible', Verdana, system-ui, sans-serif;
+  --font-size-body: 1.25rem;     /* 20px */
+  --font-size-small: 1.125rem;   /* 18px: the smallest text allowed anywhere */
+  --font-size-price: 1.5rem;     /* 24px: prices and totals (strategy §3: 20–24px) */
+  --font-size-h2: 1.75rem;       /* 28px */
+  --font-size-h1: 2.25rem;       /* 36px */
+  --line-height: 1.6;
+  --measure: 65ch;               /* max line length */
+
+  /* Colour (strategy §3: body text contrast ≥ 7:1, one accent for primary actions) */
+  --color-bg: #fbfaf7;           /* soft warm off-white, calmer than pure white */
+  --color-surface: #ffffff;
+  --color-text: #1a1a1a;         /* ~16:1 on --color-bg */
+  --color-text-muted: #3d3d3d;   /* ~10:1, still AAA */
+  --color-border: #6b6b6b;       /* visible boundaries, ≥ 3:1 for UI parts */
+  --color-accent: #0b5d3b;       /* deep green, the only colour used for primary buttons */
+  --color-accent-text: #ffffff;
+  --color-accent-hover: #084a2f; /* slightly darker on hover: visible feedback */
+  --color-accent-soft: #eef5f1; /* hover tint */
+  --color-success-bg: #e3f2e9;  /* "✓ Added" confirmation background */
+  --color-disabled-bg: #e4e4e4; /* text on it stays ~14:1 */
+  --color-error: #a4161a;       /* dark red, ~7.5:1 on white; always paired with ⚠ and words */
+  --color-focus: #b8860b;        /* thick, obvious keyboard focus ring */
+
+  /* Spacing and targets (strategy §3: targets ≥ 48px, groups ≥ 24px apart) */
+  --space-1: 0.5rem;   /* 8px */
+  --space-2: 1rem;     /* 16px */
+  --space-3: 1.5rem;   /* 24px */
+  --space-4: 2.5rem;   /* 40px */
+  --target-min: 3.5rem; /* 56px tall for main buttons and nav items */
+  --radius: 0.5rem;
+  --border-width: 2px;
+  --container-width: 72rem;
+}

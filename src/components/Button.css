@@ -1,0 +1,51 @@
+/* Buttons look like buttons: filled or outlined, never flat text that might not be clickable (strategy §3). */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);       /* 56px: easy to hit with an unsteady hand */
+  min-width: var(--target-min);
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
+}
+.btn--primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+
+.btn--secondary {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+.btn--secondary:hover { background: var(--color-accent-soft); }
+
+.btn--quiet {
+  background: transparent;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  padding: 0 var(--space-2);
+}
+.btn--quiet:hover { background: var(--color-accent-soft); }
+
+.btn--full { display: flex; width: 100%; }
+
+/* Disabled/busy stays readable: we never fade text below AAA contrast */
+.btn:disabled {
+  cursor: not-allowed;
+  background: var(--color-disabled-bg);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}

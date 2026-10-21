@@ -1,0 +1,105 @@
+/* Study screens. Participant-facing text is extra large; uses only tokens.css variables. */
+
+.study-page { max-width: 72rem; /* wide enough for 21 TLX squares of ≥ 48px */ padding-top: var(--space-3); padding-bottom: var(--space-4); }
+.study-big { font-size: var(--font-size-price); line-height: 1.5; }
+.study-progress { font-weight: 700; color: var(--color-text-muted); margin-top: var(--space-3); }
+.study-question { margin-top: var(--space-4); }
+.study-researcher-link { margin-top: var(--space-4); font-size: var(--font-size-small); color: var(--color-text-muted); }
+.agree-scale { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-2); }
+
+/* Task card: the instructions, also shown again from the task bar */
+.task-card {
+  margin: var(--space-3) 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-left-width: 8px;
+  border-radius: var(--radius);
+}
+.task-card__details { font-size: var(--font-size-price); margin: 0 0 var(--space-2); }
+.task-card__details > div { display: flex; gap: var(--space-2); padding: var(--space-1) 0; border-top: 1px solid var(--color-border); }
+.task-card__details dt { min-width: 12rem; color: var(--color-text-muted); }
+.task-card__details dd { margin: 0; font-weight: 700; }
+
+/* Digit span */
+.digit-box {
+  display: grid;
+  place-items: center;
+  width: 14rem;
+  height: 14rem;
+  margin: var(--space-3) auto;
+  background: var(--color-surface);
+  border: 4px solid var(--color-text);
+  border-radius: var(--radius);
+  font-size: 9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.digit-answer { display: grid; gap: var(--space-2); max-width: 24rem; margin: 0 auto; }
+.digit-answer__input { font-size: 2.5rem; letter-spacing: 0.3em; text-align: center; }
+
+/* NASA-TLX: 21 squares per scale */
+.tlx { border: 0; padding: 0; margin: var(--space-4) 0 0; }
+.tlx__question { font-weight: 700; font-size: var(--font-size-body); margin-bottom: var(--space-2); }
+.tlx__scale { display: grid; grid-template-columns: repeat(21, minmax(0, 1fr)); gap: 3px; }
+.tlx__step {
+  height: 3rem;
+  min-width: 0;
+  padding: 0;
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  cursor: pointer;
+}
+.tlx__step--middle { border-width: 3px; border-color: var(--color-text); }
+.tlx__step:hover { background: var(--color-accent-soft); }
+.tlx__step--chosen { background: var(--color-accent); border-color: var(--color-accent); }
+.tlx__anchors { display: flex; justify-content: space-between; margin-top: var(--space-1); font-weight: 700; }
+
+/* Task bar fixed to the bottom of the store during a task */
+.has-study-bar { padding-bottom: 9rem; }
+.study-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  background: var(--color-surface);
+  border-top: 4px solid var(--color-text);
+  box-shadow: 0 -4px 12px rgb(0 0 0 / 0.12);
+}
+.study-bar__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+.study-bar__task { margin: 0; flex: 1 1 20rem; }
+.study-bar__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+
+.study-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+  background: rgb(0 0 0 / 0.5);
+}
+.study-dialog__box {
+  width: min(48rem, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  background: var(--color-bg);
+  border-radius: var(--radius);
+}
+
+/* Researcher dashboard */
+.study-checkbox { display: flex; gap: var(--space-2); align-items: flex-start; margin-top: var(--space-3); }
+.study-checkbox input { width: 1.5rem; height: 1.5rem; flex-shrink: 0; margin-top: 0.2rem; }
+.study-table { width: 100%; border-collapse: collapse; font-size: var(--font-size-small); }
+.study-table th, .study-table td { text-align: left; padding: var(--space-1); border-bottom: 1px solid var(--color-border); }
+.study-confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); font-weight: 700; }

@@ -12,6 +12,8 @@
   overflow: hidden;
 }
 .product-card > :not(.product-card__link) { margin-left: var(--space-2); margin-right: var(--space-2); }
+/* The button fills the space BETWEEN those margins (width:100% plus margins made it stick out of the card) */
+.product-card > .btn--full { width: auto; }
 
 .product-card__link {
   display: flex;

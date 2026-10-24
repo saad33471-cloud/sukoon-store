@@ -35,7 +35,7 @@ p { max-width: var(--measure); margin: 0 0 var(--space-2); }
 a { color: var(--color-link); text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* A thick focus ring for anyone using the keyboard */
-:focus-visible { outline: 4px solid var(--color-focus); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 
 .container {
   max-width: var(--container-width);

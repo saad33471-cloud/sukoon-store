@@ -50,8 +50,8 @@
 .logo__mark {
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: var(--radius);
   background: #fff;
   color: var(--color-accent);
@@ -73,7 +73,7 @@
   background: #fff;
 }
 .header-search__input::placeholder { color: var(--color-text-muted); }
-.header-search__input:focus-visible { outline: 4px solid var(--color-focus); outline-offset: 0; }
+.header-search__input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 0; }
 .header-search__button {
   display: inline-flex;
   align-items: center;

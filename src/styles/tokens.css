@@ -44,12 +44,14 @@
   --color-utility-bar: #2b2b2b;  /* thin top strip with text size and phone number */
 
   /* Spacing and targets (strategy §3: targets ≥ 48px, groups ≥ 24px apart) */
-  --space-1: 0.5rem;   /* 8px */
-  --space-2: 1rem;     /* 16px */
-  --space-3: 1.5rem;   /* 24px */
-  --space-4: 2.5rem;   /* 40px */
-  --target-min: 3.5rem; /* 56px tall for main buttons and nav items */
-  --radius: 0.5rem;
-  --border-width: 2px;
+  /* Made more compact after team feedback ("everything is blasted in your face"): was 8/16/24/40px spacing,
+     56px targets, 2px borders, 8px corners. Tap targets stay at the strategy's 48px minimum. */
+  --space-1: 0.5rem;    /* 8px */
+  --space-2: 0.875rem;  /* 14px */
+  --space-3: 1.25rem;   /* 20px */
+  --space-4: 2rem;      /* 32px */
+  --target-min: 3rem;   /* 48px: buttons, inputs and nav items (strategy minimum for touch) */
+  --radius: 0.375rem;   /* 6px */
+  --border-width: 1px;
   --container-width: 76rem;
 }

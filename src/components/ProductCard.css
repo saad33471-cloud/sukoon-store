@@ -28,7 +28,7 @@
 .product-card__image {
   display: grid;
   place-items: center;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3; /* shorter than square: cards no longer dominate the screen */
   background: var(--color-bg);
   overflow: hidden;
 }
@@ -70,7 +70,7 @@
 /* Grid for lists of cards: never more than 4 across (strategy §2: 6–8 products per page) */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); /* 5 per row on a laptop, 3 on a tablet */
   gap: var(--space-3);
   list-style: none;
   margin: 0;

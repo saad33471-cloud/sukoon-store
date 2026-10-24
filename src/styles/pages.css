@@ -10,7 +10,7 @@
   padding: 0;
 }
 .breadcrumb li + li::before { content: '›'; margin-right: var(--space-1); color: var(--color-text-muted); }
-.breadcrumb a { display: inline-flex; align-items: center; min-height: 3rem; }
+.breadcrumb a { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; min-width: 3rem; }
 .breadcrumb [aria-current='page'] { font-weight: 700; }
 
 /* Home page sections */
@@ -77,7 +77,7 @@
 
 /* Quantity stepper: [ − ] 2 [ + ] */
 .stepper { display: inline-flex; align-items: center; gap: var(--space-1); }
-.stepper__btn { font-size: 1.75rem; padding: 0; }
+.stepper__btn { font-size: 1.375rem; padding: 0; }
 .stepper__value { min-width: 3rem; text-align: center; font-size: var(--font-size-price); font-weight: 700; }
 
 /* Product page: picture left, details right; stacks on narrow screens */

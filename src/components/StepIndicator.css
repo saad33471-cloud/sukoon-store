@@ -64,3 +64,14 @@
   font-size: var(--font-size-body);
   color: var(--color-text-muted);
 }
+
+/* Portrait tablets: shorter connectors and gaps, so all 4 steps stay on ONE row
+   (a step wrapping onto a second line breaks the "where am I" picture) */
+@media (max-width: 64rem) {
+  .steps__list { gap: var(--space-1); }
+  .steps__item + .steps__item::before { width: 1rem; }
+}
+
+/* Checkout pages are narrower (readable forms), so they always use the compact connectors */
+.checkout .steps__list { gap: var(--space-1); }
+.checkout .steps__item + .steps__item::before { width: 1rem; }

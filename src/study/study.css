@@ -43,7 +43,7 @@
 .tlx__question { font-weight: 700; font-size: var(--font-size-body); margin-bottom: var(--space-2); }
 .tlx__scale { display: grid; grid-template-columns: repeat(21, minmax(0, 1fr)); gap: 3px; }
 .tlx__step {
-  height: 3rem;
+  height: 3.5rem; /* 56px tall: in portrait each square is only ~35px wide, so height makes up for it */
   min-width: 0;
   padding: 0;
   background: var(--color-surface);
@@ -51,7 +51,7 @@
   cursor: pointer;
 }
 .tlx__step--middle { border-width: 3px; border-color: var(--color-text); }
-.tlx__step:hover { background: var(--color-accent-soft); }
+@media (hover: hover) { .tlx__step:hover { background: var(--color-accent-soft); } }
 .tlx__step--chosen { background: var(--color-accent); border-color: var(--color-accent); }
 .tlx__anchors { display: flex; justify-content: space-between; margin-top: var(--space-1); font-weight: 700; }
 
@@ -103,3 +103,17 @@
 .study-table { width: 100%; border-collapse: collapse; font-size: var(--font-size-small); }
 .study-table th, .study-table td { text-align: left; padding: var(--space-1); border-bottom: 1px solid var(--color-border); }
 .study-confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); font-weight: 700; }
+
+/* NASA-TLX on a tablet held upright: the 21 squares are only ~33px wide, so suggest turning it sideways
+   (~50px wide each). Shown only in portrait on tablet-sized screens. */
+.tlx__rotate-hint { display: none; }
+@media (orientation: portrait) and (max-width: 64rem) {
+  .tlx__rotate-hint {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-accent-soft);
+    border-left: 6px solid var(--color-accent);
+    border-radius: var(--radius);
+    font-weight: 700;
+  }
+}

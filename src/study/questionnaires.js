@@ -50,10 +50,11 @@ export const PAAS_LABELS = [
 ]
 
 // NASA-TLX (Hart & Staveland, 1988), "raw" version: six scales, 0–100 in steps of 5, no weighting.
-// Questions are lightly reworded into plain English for older participants; anchors are unchanged.
+// Questions are lightly reworded into plain English for older participants, and made device-neutral
+// (tablet or laptop); anchors are unchanged.
 export const TLX_ITEMS = [
   { id: 'mental', name: 'Mental demand', question: 'How much thinking did the tasks need?', low: 'Very low', high: 'Very high' },
-  { id: 'physical', name: 'Physical demand', question: 'How much physical effort did the tasks need (for example using the mouse)?', low: 'Very low', high: 'Very high' },
+  { id: 'physical', name: 'Physical demand', question: 'How much physical effort did the tasks need (for example tapping, scrolling or using the mouse)?', low: 'Very low', high: 'Very high' },
   { id: 'temporal', name: 'Temporal demand', question: 'How hurried or rushed did you feel?', low: 'Very low', high: 'Very high' },
   { id: 'performance', name: 'Performance', question: 'How successful were you in doing what you were asked?', low: 'Perfect', high: 'Failure' },
   { id: 'effort', name: 'Effort', question: 'How hard did you have to work to do the tasks?', low: 'Very low', high: 'Very high' },

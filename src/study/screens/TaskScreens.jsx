@@ -113,7 +113,9 @@ export function NasaTlx({ title, onDone }) {
   return (
     <>
       <h1>{title}</h1>
-      <p>For each question, click one square. Left means low, right means high.</p>
+      <p>For each question, tap or click one square. Left means low, right means high.</p>
+      {/* Shown only on a tablet held upright, where the 21 squares are narrower (see study.css) */}
+      <p className="tlx__rotate-hint">Tip: these questions are easier with the tablet turned sideways.</p>
       {TLX_ITEMS.map((item) => (
         <TlxScale
           key={item.id}

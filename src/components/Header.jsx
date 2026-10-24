@@ -27,7 +27,7 @@ function HeaderSearch({ initialQuery }) {
         id="header-search-input"
         type="search"
         className="header-search__input"
-        placeholder="Search for rice, chai, soap…"
+        placeholder="Rice, chai, soap…"
         autoComplete="off"
         value={text}
         onChange={(e) => setText(e.target.value)}

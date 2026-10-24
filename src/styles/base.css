@@ -59,3 +59,16 @@ main { padding-bottom: var(--space-4); min-height: 60vh; }
   background: var(--color-surface);
   padding: var(--space-3) 0;
 }
+
+/* ---------- Touch screens (Phase 8: tablets) ----------
+   - touch-action: manipulation removes the ~300 ms wait browsers add after a tap (they wait to see if it is a
+     double-tap zoom). Pinch-to-zoom keeps working, which older users rely on.
+   - A soft orange flash confirms each tap instead of the default grey box.
+   - All :hover effects are wrapped in @media (hover: hover), so after a tap a button never "sticks"
+     in its hover colour and looks selected when it is not. */
+html {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgb(194 65 12 / 0.18);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}

@@ -10,7 +10,7 @@
   padding: 0;
 }
 .breadcrumb li + li::before { content: '›'; margin-right: var(--space-1); color: var(--color-text-muted); }
-.breadcrumb a { display: inline-block; padding: var(--space-1) 0; }
+.breadcrumb a { display: inline-flex; align-items: center; min-height: 3rem; }
 .breadcrumb [aria-current='page'] { font-weight: 700; }
 
 /* Home page sections */
@@ -21,7 +21,7 @@
 /* Welcome banner: one heading and three facts, static (no carousel) */
 .welcome {
   margin-top: var(--space-3);
-  padding: var(--space-3);
+  padding: var(--space-2) var(--space-3);
   background: var(--color-surface);
   border: 1px solid var(--color-card-border);
   border-left: 8px solid var(--color-accent);
@@ -32,11 +32,12 @@
 .welcome__facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); list-style: none; margin: 0; padding: 0; }
 .welcome__facts li { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: 500; }
 .welcome__facts .icon { color: var(--color-accent); }
+.welcome__facts a { display: inline-flex; align-items: center; min-height: 3rem; }
 
 /* Category tiles: photo + written label, big targets */
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr)); /* all 6 in one row on laptops and landscape tablets */
   gap: var(--space-2);
   list-style: none;
   margin: 0;
@@ -55,10 +56,14 @@
   font-weight: 700;
   text-decoration: none;
 }
-.category-tile:hover { border-color: var(--color-accent); }
-.category-tile:hover .category-tile__name { text-decoration: underline; }
-.category-tile__photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+@media (hover: hover) { .category-tile:hover { border-color: var(--color-accent); } }
+@media (hover: hover) { .category-tile:hover .category-tile__name { text-decoration: underline; } }
+.category-tile__photo { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; } /* short enough that all 6 fit on a laptop screen */
 .category-tile__name { padding: var(--space-1) var(--space-2) var(--space-2); line-height: 1.3; }
+
+@media (max-width: 64rem) {
+  .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* portrait tablets: 3 + 3 */
+}
 
 /* "Showing 1–8 of 12" */
 .result-count { font-weight: 700; }
@@ -126,4 +131,4 @@
 
 /* "Looking for a whole category? → Cleaning and laundry" on the search page */
 .category-shortcut { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.category-shortcut__link { font-weight: 700; display: inline-block; padding: var(--space-1) 0; }
+.category-shortcut__link { font-weight: 700; display: inline-flex; align-items: center; min-height: 3rem; }

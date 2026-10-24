@@ -39,7 +39,9 @@ export default function Product() {
       />
 
       <div className="product-detail">
-        <div className="product-detail__image" aria-hidden="true">{product.emoji}</div>
+        <div className="product-detail__image">
+          <img src={product.image} alt={`${product.name}, ${product.size}`} />
+        </div>
 
         <div>
           <h1>{product.name}</h1>

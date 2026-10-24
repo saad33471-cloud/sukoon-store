@@ -26,10 +26,7 @@ export default function Category() {
   return (
     <>
       <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: category.name }]} />
-      <h1>
-        <span aria-hidden="true">{category.emoji} </span>
-        {category.name}
-      </h1>
+      <h1>{category.name}</h1>
       <p className="result-count">
         Showing {from}–{to} of {products.length} products
       </p>

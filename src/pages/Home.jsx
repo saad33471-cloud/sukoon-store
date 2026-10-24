@@ -1,15 +1,16 @@
-// Home page: only three things.
-//   1. Search             - for "I know what I want"
-//   2. Categories (6)     - for browsing
+// Home page (low-load). Search lives in the header bar, always visible, so the page itself shows only:
+//   1. A calm welcome banner: one heading and the three facts shoppers ask first (static, not a carousel)
+//   2. Categories (6)     - for browsing, each with a photo AND a written label
 //   3. Buy again (max 4)  - recognition instead of recall (strategy §2): their usual items, one click away
-// Search and categories come first so both main ways to shop are visible without scrolling on a laptop
-// (paper: load rises when users "don't immediately find what they are looking for").
-// No banners, carousels, offers or pop-ups (strategy §1). Paper: "the first impression feels that too much is displayed".
+// No sliding banners, offers, timers or pop-ups (strategy §1).
+// Paper: "the first impression feels that too much is displayed".
 import { Link } from 'react-router-dom'
 import { CATEGORIES, getProduct } from '../data/catalogue.js'
 import { buyAgainProductIds } from '../data/pastOrders.js'
-import SearchBox from '../components/SearchBox.jsx'
+import { FREE_DELIVERY_FROM } from '../utils/orderMaths.js'
+import { formatPrice } from '../utils/format.js'
 import ProductList from '../components/ProductList.jsx'
+import Icon from '../components/Icon.jsx'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import { useDesign } from '../design/designStore.js'
 import ConventionalHome from '../design/ConventionalHome.jsx'
@@ -26,10 +27,14 @@ function LowLoadHome() {
 
   return (
     <>
-      <h1>Welcome to Sukoon Store</h1>
-      <p>Groceries delivered to your door. Pay in cash when your order arrives.</p>
-
-      <SearchBox />
+      <section className="welcome" aria-labelledby="welcome-heading">
+        <h1 id="welcome-heading">Your groceries, delivered to your door</h1>
+        <ul className="welcome__facts">
+          <li><Icon name="cash" size={28} /> Pay in cash when it arrives</li>
+          <li><Icon name="truck" size={28} /> Free delivery over {formatPrice(FREE_DELIVERY_FROM)}</li>
+          <li><Icon name="phone" size={28} /> Help: <a href="tel:080012345">0800-12345</a></li>
+        </ul>
+      </section>
 
       <section className="section" aria-labelledby="categories-heading">
         <h2 id="categories-heading">Shop by category</h2>
@@ -37,8 +42,8 @@ function LowLoadHome() {
           {CATEGORIES.map((category) => (
             <li key={category.slug}>
               <Link to={`/category/${category.slug}`} className="category-tile">
-                <span className="category-tile__icon" aria-hidden="true">{category.emoji}</span>
-                {category.name}
+                <img className="category-tile__photo" src={category.image} alt="" />
+                <span className="category-tile__name">{category.name}</span>
               </Link>
             </li>
           ))}

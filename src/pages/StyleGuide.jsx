@@ -5,12 +5,9 @@ import Button from '../components/Button.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import StepIndicator from '../components/StepIndicator.jsx'
 import { CHECKOUT_STEPS } from '../utils/checkoutSteps.js'
+import { getProduct } from '../data/catalogue.js'
 
-const SAMPLE_PRODUCTS = [
-  { id: 'atta-10', name: 'Chakki atta', size: '10 kg bag', price: 1850, emoji: '🌾' },
-  { id: 'rice-5', name: 'Basmati rice', size: '5 kg bag', price: 2400, emoji: '🍚' },
-  { id: 'chai-450', name: 'Black tea (chai patti)', size: '450 g pack', price: 1250, emoji: '🍵' },
-]
+const SAMPLE_PRODUCTS = ['atta-10kg', 'basmati-5kg', 'tea-450g'].map(getProduct)
 
 const STEP_TITLES = [
   'Check your basket',

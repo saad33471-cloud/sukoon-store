@@ -2,16 +2,17 @@
 // Generic names (no real brands) so screenshots and the study are brand-neutral.
 // Prices are realistic approximations in rupees, for the study only.
 //
-// Strategy §2: 6 top categories, one level only, everyday words, each with an icon AND a text label.
+// Strategy §2: 6 top categories, one level only, everyday words, each with a photo AND a text label.
 // `keywords` hold synonyms, including common Roman Urdu words, so search understands how people actually type.
 
+// Each category is shown with the photo of one typical product in it
 export const CATEGORIES = [
-  { slug: 'flour-rice-daal', name: 'Flour, rice and daal', emoji: '🌾' },
-  { slug: 'oil-ghee-spices', name: 'Cooking oil, ghee and spices', emoji: '🫙' },
-  { slug: 'tea-milk-breakfast', name: 'Tea, milk and breakfast', emoji: '🍵' },
-  { slug: 'snacks-drinks', name: 'Biscuits, snacks and drinks', emoji: '🍪' },
-  { slug: 'cleaning-laundry', name: 'Cleaning and laundry', emoji: '🧼' },
-  { slug: 'personal-care', name: 'Personal care and first aid', emoji: '🧴' },
+  { slug: 'flour-rice-daal', name: 'Flour, rice and daal', image: '/products/atta-10kg.jpg' },
+  { slug: 'oil-ghee-spices', name: 'Cooking oil, ghee and spices', image: '/products/garam-masala-100g.jpg' },
+  { slug: 'tea-milk-breakfast', name: 'Tea, milk and breakfast', image: '/products/tea-450g.jpg' },
+  { slug: 'snacks-drinks', name: 'Biscuits, snacks and drinks', image: '/products/juice-1l.jpg' },
+  { slug: 'cleaning-laundry', name: 'Cleaning and laundry', image: '/products/toilet-cleaner-500ml.jpg' },
+  { slug: 'personal-care', name: 'Personal care and first aid', image: '/products/soap-3.jpg' },
 ]
 
 export const PRODUCTS = [
@@ -68,6 +69,9 @@ export const PRODUCTS = [
   { id: 'plasters-20', category: 'personal-care', name: 'Plasters', size: 'Box of 20', price: 180, emoji: '🩹', keywords: ['plaster', 'bandage', 'first aid', 'cut'], description: 'Fabric plasters for small cuts.' },
   { id: 'thermometer', category: 'personal-care', name: 'Digital thermometer', size: '1 thermometer', price: 650, emoji: '🌡️', keywords: ['thermometer', 'fever', 'bukhar', 'temperature'], description: 'Easy-to-read digital thermometer with a large display.' },
 ]
+
+// Every product has a photo in public/products/<id>.jpg (sources in PHOTO_CREDITS.md)
+for (const product of PRODUCTS) product.image = `/products/${product.id}.jpg`
 
 export function getProduct(id) {
   return PRODUCTS.find((p) => p.id === id)

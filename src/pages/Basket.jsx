@@ -62,7 +62,7 @@ export default function Basket() {
       <ul className="basket-list" aria-label="Items in your basket">
         {totals.lines.map(({ product, quantity, lineTotal }) => (
           <li key={product.id} className="basket-row">
-            <span className="basket-row__image" aria-hidden="true">{product.emoji}</span>
+            <img className="basket-row__image" src={product.image} alt="" />
             <div className="basket-row__name">
               <Link to={`/product/${product.id}`}>{product.name}</Link>
               <span className="basket-row__meta">{product.size} · {formatPrice(product.price)} each</span>

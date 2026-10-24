@@ -6,7 +6,6 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { track } from '../study/track.js'
 import { CATEGORIES } from '../data/catalogue.js'
 import { searchProducts, matchCategories } from '../utils/search.js'
-import SearchBox from '../components/SearchBox.jsx'
 import ProductList from '../components/ProductList.jsx'
 import Pagination from '../components/Pagination.jsx'
 import { paginate, PAGE_SIZE, DENSE_PAGE_SIZE } from '../utils/paginate.js'
@@ -17,7 +16,6 @@ export default function Search() {
   const [params] = useSearchParams()
   const query = (params.get('q') ?? '').trim()
   const pageSize = useFeature('denseGrid') ? DENSE_PAGE_SIZE : PAGE_SIZE
-  const headerSearch = useFeature('iconNav') // the conventional header has its own small search box
   usePageTitle(query ? `Search: ${query}` : 'Search')
 
   const results = query ? searchProducts(query) : []
@@ -38,14 +36,14 @@ export default function Search() {
       <h1>{query ? `Results for "${query}"` : 'Search'}</h1>
 
       {/* key={query} resets the box when a new search loads */}
-      {!headerSearch && <SearchBox key={query} initialQuery={query} />}
+      {!query && <p>Type what you are looking for in the search box at the top, then press Search.</p>}
 
       {categoryMatches.length > 0 && (
         <p className="category-shortcut">
           Looking for a whole category?{' '}
           {categoryMatches.map((c) => (
             <Link key={c.slug} to={`/category/${c.slug}`} className="category-shortcut__link">
-              <span aria-hidden="true">{c.emoji} </span>{c.name} →
+              {c.name} →
             </Link>
           ))}
         </p>

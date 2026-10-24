@@ -1,7 +1,7 @@
 // One product in a list. Strategy §2: only photo, name, price and ONE button.
 // No ratings, badges, swatches, "compare" boxes or countdowns on the card.
 //
-// product: { id, name, size, price, image?, emoji? }
+// product: { id, name, size, price, image }
 // quantityInBasket: how many are already in the basket (drives the lasting "✓ in your basket" message)
 // onAdd: called when "Add to basket" is pressed
 import { useState } from 'react'
@@ -31,11 +31,7 @@ export default function ProductCard({ product, quantityInBasket = 0, onAdd }) {
       {/* Photo and name are one big link, so there is a large target to open the product */}
       <Link to={`/product/${product.id}`} className="product-card__link">
         <div className="product-card__image">
-          {product.image ? (
-            <img src={product.image} alt="" />
-          ) : (
-            <span aria-hidden="true" className="product-card__emoji">{product.emoji ?? '🛒'}</span>
-          )}
+          <img src={product.image} alt="" loading="lazy" />
         </div>
         <h3 className="product-card__name">
           {product.name}{' '}

@@ -2,12 +2,12 @@
   CONVENTIONAL BASELINE styles. Active only when <html data-design="conventional">.
   Values copy common e-commerce practice, NOT the low-load strategy:
   14px text, 1.4 line height, 36px buttons, 1px light borders, tighter spacing, plain links.
-  Colours are deliberately unchanged (the paper's experts: colour preference is subjective),
-  so the comparison isolates text, density and interruptions.
+  The visual identity is SHARED with the low-load store (same font, colours, orange header bar,
+  photos): the paper's experts found colour preference subjective, and keeping the look identical
+  means the comparison isolates text size, density and interruptions - the extraneous load.
 */
 html[data-design='conventional'] {
   font-size: 100% !important; /* no text-size control in the conventional store */
-  --font-family: Arial, Helvetica, sans-serif;
   --font-size-body: 0.875rem;   /* 14px */
   --font-size-small: 0.75rem;   /* 12px */
   --font-size-price: 1rem;      /* 16px */
@@ -30,15 +30,13 @@ html[data-design='conventional'] .product-grid {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-2);
 }
-html[data-design='conventional'] .product-card__emoji { font-size: 2.5rem; }
 html[data-design='conventional'] .product-card__status { min-height: 0; }
-html[data-design='conventional'] .category-tile { min-height: 2.5rem; }
-html[data-design='conventional'] .product-detail__image { font-size: 5rem; max-width: 22rem; }
+html[data-design='conventional'] .product-detail__image { max-width: 22rem; }
 html[data-design='conventional'] .stepper__btn { font-size: 1rem; }
 html[data-design='conventional'] .site-footer { font-size: var(--font-size-small); }
 
 /* ---------- Header ---------- */
-.conv-header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+.conv-header { background: var(--color-accent); color: #fff; }
 .conv-header__row {
   display: flex;
   align-items: center;
@@ -46,8 +44,8 @@ html[data-design='conventional'] .site-footer { font-size: var(--font-size-small
   padding-top: var(--space-2);
   padding-bottom: var(--space-2);
 }
-.conv-header__logo { font-size: 1.25rem; font-weight: 700; color: var(--color-accent); white-space: nowrap; }
-.conv-header__logo span { color: var(--color-text); }
+.conv-header__logo { font-size: 1.25rem; font-weight: 700; color: #fff; white-space: nowrap; }
+.conv-header__logo span { font-weight: 400; }
 .conv-header__search { display: flex; flex: 1; max-width: 36rem; }
 .conv-header__search input {
   flex: 1;
@@ -55,18 +53,17 @@ html[data-design='conventional'] .site-footer { font-size: var(--font-size-small
   height: 2.25rem;
   padding: 0 var(--space-2);
   font: inherit;
-  border: 1px solid var(--color-border);
-  border-right: 0;
+  border: 0;
 }
 .conv-header__search button {
   width: 2.75rem;
   height: 2.25rem;
   border: 0;
-  background: var(--color-accent);
+  background: var(--color-utility-bar);
   color: #fff;
   cursor: pointer;
 }
-.conv-header__basket { position: relative; font-size: 1.4rem; padding: 0 var(--space-2); }
+.conv-header__basket { position: relative; font-size: 1.4rem; padding: 0 var(--space-2); color: #fff; }
 .conv-header__count {
   position: absolute;
   top: -0.3rem;
@@ -89,7 +86,7 @@ html[data-design='conventional'] .site-footer { font-size: var(--font-size-small
   border: 0;
   background: transparent;
   font: inherit;
-  color: var(--color-text);
+  color: #fff;
   cursor: pointer;
   white-space: nowrap;
 }

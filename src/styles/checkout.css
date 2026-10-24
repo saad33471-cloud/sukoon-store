@@ -29,7 +29,7 @@
   border-bottom: var(--border-width) solid var(--color-border);
 }
 .basket-row:first-child { border-top: var(--border-width) solid var(--color-border); }
-.basket-row__image { font-size: 3rem; text-align: center; }
+.basket-row__image { width: 4rem; height: 4rem; object-fit: cover; border-radius: var(--radius); }
 .basket-row__name a { font-weight: 700; }
 .basket-row__meta { display: block; color: var(--color-text-muted); }
 .basket-row__total { font-weight: 700; font-size: var(--font-size-price); text-align: right; }
@@ -194,3 +194,19 @@
   body { background: #fff; }
   .review-box, .order-card { border-color: #000; }
 }
+
+/* ---------- Phase 7 look: content boxes are white cards on the grey page ---------- */
+.form-panel, .review-box, .order-card, .empty-state {
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-card);
+}
+.basket-list {
+  padding: 0 var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+.basket-row { border-bottom: 1px solid var(--color-card-border); }
+.basket-row:first-child { border-top: 0; }
+.basket-row:last-child { border-bottom: 0; }

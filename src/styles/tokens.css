@@ -1,33 +1,43 @@
 /*
   Design tokens: every size, colour and spacing value lives here, once.
   Each value traces to the design strategy so it can be cited in the thesis.
-  Phase 2 will extend this file; components should only ever use these variables.
+  Components should only ever use these variables.
+
+  Phase 7 look: "like a familiar online shop (Daraz-style), without the load".
+  The SIZES are unchanged from the strategy; only the visual style changed:
+  a clean sans-serif, white cards on a light grey page, real product photos,
+  and a warm orange brand colour (our own, darker than Daraz's, so white text on it passes contrast).
 */
 :root {
   /* Typography (strategy §3: body ≥ 18px, prefer 20px; line height 1.5–1.6) */
-  --font-family: 'Atkinson Hyperlegible', Verdana, system-ui, sans-serif;
+  --font-family: 'Roboto', 'Segoe UI', system-ui, sans-serif;
   --font-size-body: 1.25rem;     /* 20px */
   --font-size-small: 1.125rem;   /* 18px: the smallest text allowed anywhere */
   --font-size-price: 1.5rem;     /* 24px: prices and totals (strategy §3: 20–24px) */
   --font-size-h2: 1.75rem;       /* 28px */
   --font-size-h1: 2.25rem;       /* 36px */
-  --line-height: 1.6;
+  --line-height: 1.55;
   --measure: 65ch;               /* max line length */
 
   /* Colour (strategy §3: body text contrast ≥ 7:1, one accent for primary actions) */
-  --color-bg: #fbfaf7;           /* soft warm off-white, calmer than pure white */
+  --color-bg: #f2f3f5;           /* light grey page, like most shops: white cards stand out on it */
   --color-surface: #ffffff;
-  --color-text: #1a1a1a;         /* ~16:1 on --color-bg */
-  --color-text-muted: #3d3d3d;   /* ~10:1, still AAA */
-  --color-border: #6b6b6b;       /* visible boundaries, ≥ 3:1 for UI parts */
-  --color-accent: #0b5d3b;       /* deep green, the only colour used for primary buttons */
+  --color-text: #1a1a1a;         /* ~16:1 on white */
+  --color-text-muted: #474747;   /* ~9:1 on white, still AAA */
+  --color-border: #8c8c8c;       /* controls (inputs, outline buttons): ≥ 3:1 on white */
+  --color-card-border: #d4d6da;  /* cards: a soft edge plus shadow; the white-on-grey contrast does the rest */
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.12);
+  --color-accent: #c2410c;       /* brand orange: header bar, primary buttons, prices (white text on it ~5.2:1) */
   --color-accent-text: #ffffff;
-  --color-accent-hover: #084a2f; /* slightly darker on hover: visible feedback */
-  --color-accent-soft: #eef5f1; /* hover tint */
-  --color-success-bg: #e3f2e9;  /* "✓ Added" confirmation background */
-  --color-disabled-bg: #e4e4e4; /* text on it stays ~14:1 */
-  --color-error: #a4161a;       /* dark red, ~7.5:1 on white; always paired with ⚠ and words */
-  --color-focus: #b8860b;        /* thick, obvious keyboard focus ring */
+  --color-accent-hover: #9a3412; /* darker on hover: visible feedback */
+  --color-accent-soft: #fff1e8;  /* hover tint and "current page" background */
+  --color-link: #9a3412;         /* links on white ~7.4:1 (AAA) */
+  --color-success: #166534;
+  --color-success-bg: #e7f6ec;   /* "✓ Added" confirmation background */
+  --color-disabled-bg: #e4e4e4;  /* text on it stays ~14:1 */
+  --color-error: #a4161a;        /* dark red, ~7.5:1 on white; always paired with ⚠ and words */
+  --color-focus: #1d4ed8;        /* thick blue focus ring: visible on white AND on the orange bar */
+  --color-utility-bar: #2b2b2b;  /* thin top strip with text size and phone number */
 
   /* Spacing and targets (strategy §3: targets ≥ 48px, groups ≥ 24px apart) */
   --space-1: 0.5rem;   /* 8px */
@@ -37,5 +47,5 @@
   --target-min: 3.5rem; /* 56px tall for main buttons and nav items */
   --radius: 0.5rem;
   --border-width: 2px;
-  --container-width: 72rem;
+  --container-width: 76rem;
 }

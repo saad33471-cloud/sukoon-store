@@ -27,8 +27,8 @@ body {
   background: var(--color-bg);
 }
 
-h1 { font-size: var(--font-size-h1); line-height: 1.25; margin: var(--space-3) 0 var(--space-2); }
-h2 { font-size: var(--font-size-h2); line-height: 1.3; margin: var(--space-3) 0 var(--space-2); }
+h1 { font-size: var(--font-size-h1); font-weight: 600; line-height: 1.25; margin: var(--space-3) 0 var(--space-2); }
+h2 { font-size: var(--font-size-h2); font-weight: 600; line-height: 1.3; margin: var(--space-3) 0 var(--space-2); }
 p { max-width: var(--measure); margin: 0 0 var(--space-2); }
 
 /* Links are always underlined so they look clickable (strategy §3) */

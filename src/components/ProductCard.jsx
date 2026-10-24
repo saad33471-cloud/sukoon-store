@@ -42,7 +42,7 @@ export default function ProductCard({ product, quantityInBasket = 0, onAdd }) {
 
       <p className="product-card__price">{formatPrice(product.price)}</p>
 
-      <Button fullWidth busy={busy} busyLabel="Adding…" onClick={handleAdd}>
+      <Button variant="outline" fullWidth busy={busy} busyLabel="Adding…" onClick={handleAdd}>
         Add to basket
       </Button>
 

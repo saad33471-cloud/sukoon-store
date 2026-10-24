@@ -1,76 +1,84 @@
 .icon { flex-shrink: 0; vertical-align: middle; }
 
-/* ---------- 1. Utility strip ---------- */
-.utility-bar { background: var(--color-utility-bar); color: #fff; }
+/* ---------- 1. Thin light strip: phone number and text size ---------- */
+.utility-bar { background: var(--color-bg); border-bottom: 1px solid var(--color-card-border); }
 .utility-bar__row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-3);
-  padding-top: var(--space-1);
-  padding-bottom: var(--space-1);
+  gap: 0 var(--space-3);
   font-size: var(--font-size-small);
+  color: var(--color-text-muted);
 }
 .help-line { display: inline-flex; align-items: center; gap: var(--space-1); margin: 0; }
-.help-line a { display: inline-flex; align-items: center; min-height: 3rem; color: #fff; font-weight: 700; } /* 48px tall tap target */
+.help-line a { display: inline-flex; align-items: center; min-height: 3rem; color: var(--color-text); font-weight: 500; } /* 48px tall tap target */
 
-/* Text size control: three buttons, each showing its own size so the effect is obvious before clicking */
+/* Text size: one quiet segmented control instead of three separate boxes.
+   Each option shows its own size, so the effect is clear before tapping. */
 .text-size { display: flex; align-items: center; gap: var(--space-1); }
+.text-size__options {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--color-card-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+}
 .text-size__btn {
-  min-height: 3rem;                    /* 48px minimum target */
+  min-height: 3rem;                    /* 48px tap target */
+  min-width: 3rem;
   padding: 0 var(--space-2);
-  border: var(--border-width) solid #9a9a9a;
-  border-radius: var(--radius);
+  border: 0;
+  border-radius: 999px;
   background: transparent;
-  color: #fff;
+  color: var(--color-text-muted);
   font-family: inherit;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
 }
-.text-size__btn--normal { font-size: 1rem; }
-.text-size__btn--large { font-size: 1.15rem; }
-.text-size__btn--largest { font-size: 1.3rem; }
-@media (hover: hover) { .text-size__btn:hover { background: rgb(255 255 255 / 0.12); } }
-.text-size__btn[aria-pressed='true'] { background: #fff; border-color: #fff; color: var(--color-text); }
+.text-size__btn--normal { font-size: 0.875rem; }
+.text-size__btn--large { font-size: 1rem; }
+.text-size__btn--largest { font-size: 1.125rem; }
+@media (hover: hover) { .text-size__btn:hover { color: var(--color-text); } }
+.text-size__btn[aria-pressed='true'] { background: var(--color-text); color: #fff; }
 
-/* ---------- 2. Orange brand bar ---------- */
-.brand-bar { background: var(--color-accent); color: var(--color-accent-text); }
-.brand-bar__row {
+/* ---------- 2. One white bar: logo · search · navigation · basket ---------- */
+.main-bar { background: var(--color-surface); border-bottom: 1px solid var(--color-card-border); }
+.main-bar__row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-3);
+  gap: var(--space-1) var(--space-3);
   padding-top: var(--space-2);
   padding-bottom: var(--space-2);
 }
-.brand-bar a:focus-visible, .brand-bar button:focus-visible { outline-color: #fff; }
 
-.logo { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 3rem; color: #fff; text-decoration: none; }
+.logo { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 3rem; color: var(--color-text); text-decoration: none; }
 .logo__mark {
   display: grid;
   place-items: center;
   width: 2.25rem;
   height: 2.25rem;
   border-radius: var(--radius);
-  background: #fff;
-  color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
 }
-.logo__text { font-size: var(--font-size-h2); font-weight: 700; letter-spacing: -0.01em; }
-.logo__thin { font-weight: 400; margin-left: 0.15em; }
+.logo__text { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; }
+.logo__thin { font-weight: 400; margin-left: 0.15em; color: var(--color-text-muted); }
 
-/* Big search box with a written "Search" button */
-.header-search { display: flex; flex: 1 1 12rem; min-width: 0; } /* shrinks first, so logo, search and basket stay on one row on a tablet */
+/* Big search box with a written "Search" button - the one orange element in the header */
+.header-search { display: flex; flex: 1 1 14rem; min-width: 0; }
 .header-search__input {
   flex: 1;
   min-width: 0;
   min-height: var(--target-min);
   padding: 0 var(--space-2);
-  border: 0;
+  border: 1px solid var(--color-border);
+  border-right: 0;
   border-radius: var(--radius) 0 0 var(--radius);
   font: inherit;
   color: var(--color-text);
-  background: #fff;
+  background: var(--color-surface);
 }
 .header-search__input::placeholder { color: var(--color-text-muted); }
 .header-search__input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 0; }
@@ -82,48 +90,48 @@
   padding: 0 var(--space-3);
   border: 0;
   border-radius: 0 var(--radius) var(--radius) 0;
-  background: var(--color-utility-bar);
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
   font: inherit;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
 }
-@media (hover: hover) { .header-search__button:hover { background: #000; } }
+@media (hover: hover) { .header-search__button:hover { background: var(--color-accent-hover); } }
 
-.brand-bar__basket {
+/* Navigation: quiet text links with icons; the current page gets orange text and an underline bar */
+.main-nav { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.main-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: var(--target-min);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (hover: hover) { .main-nav a:hover { background: var(--color-bg); } }
+.main-nav a[aria-current='page'] { color: var(--color-link); box-shadow: inset 0 -3px 0 var(--color-accent); border-radius: 0; }
+
+.header-basket {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
   min-height: var(--target-min);
   padding: 0 var(--space-2);
-  border: var(--border-width) solid rgb(255 255 255 / 0.7);
-  border-radius: var(--radius);
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-@media (hover: hover) { .brand-bar__basket:hover { background: var(--color-accent-hover); } }
-
-/* ---------- 3. Navigation row ---------- */
-.main-nav-bar { background: var(--color-surface); border-bottom: 1px solid var(--color-card-border); }
-.main-nav { display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; margin: 0; padding-top: var(--space-1); padding-bottom: var(--space-1); }
-.main-nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: var(--target-min);
-  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius);
   color: var(--color-text);
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
 }
-@media (hover: hover) { .main-nav a:hover { background: var(--color-accent-soft); } }
-/* "You are here": a filled tint and a thick orange underline (not colour alone: the bar is a shape) */
-.main-nav a[aria-current='page'] {
-  background: var(--color-accent-soft);
-  color: var(--color-link);
-  font-weight: 700;
-  box-shadow: inset 0 -4px 0 var(--color-accent);
+@media (hover: hover) { .header-basket:hover { background: var(--color-bg); } }
+
+/* Tablets and narrower: logo, search and basket on the first row, navigation on a second row */
+@media (max-width: 64rem) {
+  .main-nav-wrap { order: 4; flex-basis: 100%; }
+  .header-basket { order: 3; }
 }

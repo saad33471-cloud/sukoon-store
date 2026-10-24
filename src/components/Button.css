@@ -10,7 +10,7 @@
   border: var(--border-width) solid transparent;
   border-radius: var(--radius);
   font: inherit;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
@@ -39,6 +39,15 @@
   padding: 0 var(--space-2);
 }
 @media (hover: hover) { .btn--quiet:hover { background: var(--color-accent-soft); } }
+
+/* Outline: for actions that repeat many times on one screen (e.g. "Add to basket" on every card),
+   so only ONE solid orange button stands out per screen (strategy §1: one primary action) */
+.btn--outline {
+  background: var(--color-surface);
+  border-color: var(--color-accent);
+  color: var(--color-link);
+}
+@media (hover: hover) { .btn--outline:hover { background: var(--color-accent-soft); } }
 
 .btn--full { display: flex; width: 100%; }
 

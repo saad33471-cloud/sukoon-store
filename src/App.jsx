@@ -20,6 +20,8 @@ import NotFound from './pages/NotFound.jsx'
 import StyleGuide from './pages/StyleGuide.jsx'
 import StudyDashboard from './study/StudyDashboard.jsx'
 import StudyRun from './study/StudyRun.jsx'
+// Phone layout rules come last, so they win over the component styles above
+import './styles/phone.css'
 
 export default function App() {
   return (

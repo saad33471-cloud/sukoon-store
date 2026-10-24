@@ -36,7 +36,7 @@ html[data-design='conventional'] .stepper__btn { font-size: 1rem; }
 html[data-design='conventional'] .site-footer { font-size: var(--font-size-small); }
 
 /* ---------- Header ---------- */
-.conv-header { background: var(--color-accent); color: #fff; }
+.conv-header { background: var(--color-surface); color: var(--color-text); border-bottom: 1px solid var(--color-card-border); } /* same white header as the low-load store */
 .conv-header__row {
   display: flex;
   align-items: center;
@@ -44,7 +44,7 @@ html[data-design='conventional'] .site-footer { font-size: var(--font-size-small
   padding-top: var(--space-2);
   padding-bottom: var(--space-2);
 }
-.conv-header__logo { font-size: 1.25rem; font-weight: 700; color: #fff; white-space: nowrap; }
+.conv-header__logo { font-size: 1.25rem; font-weight: 700; color: var(--color-text); white-space: nowrap; }
 .conv-header__logo span { font-weight: 400; }
 .conv-header__search { display: flex; flex: 1; max-width: 36rem; }
 .conv-header__search input {
@@ -53,17 +53,18 @@ html[data-design='conventional'] .site-footer { font-size: var(--font-size-small
   height: 2.25rem;
   padding: 0 var(--space-2);
   font: inherit;
-  border: 0;
+  border: 1px solid var(--color-border);
+  border-right: 0;
 }
 .conv-header__search button {
   width: 2.75rem;
   height: 2.25rem;
   border: 0;
-  background: var(--color-utility-bar);
+  background: var(--color-accent);
   color: #fff;
   cursor: pointer;
 }
-.conv-header__basket { position: relative; font-size: 1.4rem; padding: 0 var(--space-2); color: #fff; }
+.conv-header__basket { position: relative; font-size: 1.4rem; padding: 0 var(--space-2); color: var(--color-text); }
 .conv-header__count {
   position: absolute;
   top: -0.3rem;
@@ -86,7 +87,7 @@ html[data-design='conventional'] .site-footer { font-size: var(--font-size-small
   border: 0;
   background: transparent;
   font: inherit;
-  color: #fff;
+  color: var(--color-text);
   cursor: pointer;
   white-space: nowrap;
 }

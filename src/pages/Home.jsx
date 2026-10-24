@@ -1,5 +1,5 @@
 // Home page (low-load). Search lives in the header bar, always visible, so the page itself shows only:
-//   1. A calm welcome banner: one heading and the three facts shoppers ask first (static, not a carousel)
+//   1. A calm welcome: one heading and one quiet line with the three facts shoppers ask first (no banner box)
 //   2. Categories (6)     - for browsing, each with a photo AND a written label
 //   3. Buy again (max 4)  - recognition instead of recall (strategy §2): their usual items, one click away
 // No sliding banners, offers, timers or pop-ups (strategy §1).
@@ -10,7 +10,6 @@ import { buyAgainProductIds } from '../data/pastOrders.js'
 import { FREE_DELIVERY_FROM } from '../utils/orderMaths.js'
 import { formatPrice } from '../utils/format.js'
 import ProductList from '../components/ProductList.jsx'
-import Icon from '../components/Icon.jsx'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import { useDesign } from '../design/designStore.js'
 import ConventionalHome from '../design/ConventionalHome.jsx'
@@ -30,9 +29,9 @@ function LowLoadHome() {
       <section className="welcome" aria-labelledby="welcome-heading">
         <h1 id="welcome-heading">Your groceries, delivered to your door</h1>
         <ul className="welcome__facts">
-          <li><Icon name="cash" size={28} /> Pay in cash when it arrives</li>
-          <li><Icon name="truck" size={28} /> Free delivery over {formatPrice(FREE_DELIVERY_FROM)}</li>
-          <li><Icon name="phone" size={28} /> Help: <a href="tel:080012345">0800-12345</a></li>
+          <li>Pay in cash when it arrives</li>
+          <li>Free delivery over {formatPrice(FREE_DELIVERY_FROM)}</li>
+          <li>Help: <a href="tel:080012345">0800-12345</a></li>
         </ul>
       </section>
 

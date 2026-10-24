@@ -1,0 +1,57 @@
+/*
+  PHONE LAYOUT (screens up to 40rem / 640px wide: all phones, held upright).
+  Loaded last (from App.jsx) so these rules win. Same low-load rules as everywhere else:
+  48px tap targets, visible labels, no hidden menus - just arranged for a narrow screen.
+*/
+.help-line__short { display: none; }
+
+@media (max-width: 40rem) {
+  .container { padding-left: var(--space-2); padding-right: var(--space-2); }
+
+  /* ---------- Header ---------- */
+  .help-line__long { display: none; }
+  .help-line__short { display: inline; }
+  .text-size #text-size-label { display: none; } /* the three options show their own sizes */
+  .text-size__btn { padding: 0 0.6rem; }
+
+  /* Row 1: logo + basket · Row 2: search, full width · Row 3: Home / My orders / Help */
+  .main-bar__row { gap: var(--space-1); }
+  .header-basket { order: 2; margin-left: auto; }
+  .header-search { order: 3; flex-basis: 100%; }
+  .main-nav-wrap { order: 4; flex-basis: 100%; }
+  .main-nav { justify-content: space-between; }
+  .main-nav a { padding: 0 var(--space-1); }
+
+  /* ---------- Home and lists ---------- */
+  .welcome__facts { display: grid; gap: 0; }
+  .welcome__facts li + li::before { content: none; }
+  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); } /* 2 per row, like shopping apps */
+  .product-card .btn { padding: 0 var(--space-1); }
+  .pagination { justify-content: center; }
+
+  /* ---------- Product page ---------- */
+  .product-detail { gap: var(--space-2); }
+
+  /* ---------- Checkout steps: circles for every step, the name only for the current one ---------- */
+  .steps__item:not(.steps__item--current) .steps__label { display: none; }
+  .steps__list { flex-wrap: nowrap; }
+
+  /* ---------- Bottom buttons: full width, main action on top (easy to reach with a thumb) ---------- */
+  .checkout-actions__buttons { flex-direction: column; align-items: stretch; }
+  .checkout-actions__buttons .btn { width: 100%; }
+  .checkout-actions__continue { order: -1; margin-left: 0; min-width: 0; }
+  .checkout-actions__summary { text-align: left; }
+  .totals { max-width: none; }
+
+  /* ---------- Basket rows: less side padding ---------- */
+  .basket-list { padding: 0 var(--space-2); }
+
+  /* ---------- Orders ---------- */
+  .order-card__actions .btn { width: 100%; }
+
+  /* ---------- Conventional store on a phone: 2 columns (shopping-app style) ---------- */
+  html[data-design='conventional'] .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .conv-header__row { flex-wrap: wrap; }
+  .conv-header__search { order: 5; flex-basis: 100%; max-width: none; }
+}

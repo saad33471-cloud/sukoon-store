@@ -1,6 +1,7 @@
 // Step 1 of 4: Check your basket (strategy §4).
 // - One row per item: picture, name, price, [ − ] 2 [ + ], line total, Remove.
 // - Remove can be undone (error prevention: an accidental click is easy to recover from).
+// - Touch shortcut: swipe an item to the left to remove it (the Remove button does the same; Undo works for both).
 // - Delivery cost is shown NOW, so the total never surprises anyone later.
 // - One primary button: "Continue to delivery". No promo-code box, no upsells.
 import { useState } from 'react'
@@ -15,22 +16,58 @@ import Button from '../components/Button.jsx'
 import CheckoutActions from '../components/CheckoutActions.jsx'
 import { CHECKOUT_STEPS } from '../utils/checkoutSteps.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
+import { useSwipe } from '../gestures/useSwipe.js'
+import { useGestures } from '../gestures/gestureStore.js'
+import GestureHint from '../gestures/GestureHint.jsx'
+import { GESTURES, SWIPE_REMOVE_DISTANCE } from '../gestures/config.js'
+import { track } from '../study/track.js'
+
+// A basket item that can be swiped left to reveal and trigger "Remove"
+function SwipeRow({ onRemove, children }) {
+  const { markHintSeen } = useGestures()
+  const { dx, handlers } = useSwipe({
+    allow: 'left',
+    threshold: SWIPE_REMOVE_DISTANCE,
+    enabled: GESTURES.swipeToRemove,
+    onSwipe: () => {
+      track('gesture', { gesture: 'swipe_remove', outcome: 'completed' })
+      markHintSeen('remove')
+      onRemove()
+    },
+    onCancel: () => track('gesture', { gesture: 'swipe_remove', outcome: 'cancelled', reason: 'too_short' }),
+  })
+  return (
+    <li className={`swipe-row${dx === 0 ? ' swipe-row--snapping' : ''}`} {...handlers}>
+      <div className="swipe-row__reveal" aria-hidden="true" style={{ opacity: Math.min(1, -dx / SWIPE_REMOVE_DISTANCE) }}>
+        {-dx >= SWIPE_REMOVE_DISTANCE ? 'Release to remove' : 'Remove'}
+      </div>
+      <div className="basket-row" style={{ transform: `translateX(${dx}px)` }}>
+        {children}
+      </div>
+    </li>
+  )
+}
 
 export default function Basket() {
   usePageTitle('Your basket')
-  const { items, add, setQuantity } = useBasket()
+  const { items, setQuantity, replace } = useBasket()
   const navigate = useNavigate()
-  const [removed, setRemoved] = useState(null) // { productId, quantity } of the last removed item
+  const [removed, setRemoved] = useState(null) // { productId, quantity, position } of the last removed item
 
   const totals = orderTotals(items, 'standard')
 
-  function remove(productId) {
-    setRemoved({ productId, quantity: items[productId] })
+  // method: 'button' or 'swipe' - logged so the study can compare how people remove items
+  function remove(productId, method) {
+    track('remove_item', { productId, method })
+    setRemoved({ productId, quantity: items[productId], position: Object.keys(items).indexOf(productId) })
     setQuantity(productId, 0)
   }
 
+  // Put the item back in the SAME place in the list (things moving around after Undo is confusing)
   function undo() {
-    add(removed.productId, removed.quantity)
+    const entries = Object.entries(items).filter(([id]) => id !== removed.productId)
+    entries.splice(removed.position, 0, [removed.productId, removed.quantity])
+    replace(Object.fromEntries(entries))
     setRemoved(null)
   }
 
@@ -58,10 +95,11 @@ export default function Basket() {
     <>
       <StepIndicator steps={CHECKOUT_STEPS} current={0} title="Check your basket" />
       {undoMessage}
+      <GestureHint id="remove" when={GESTURES.swipeToRemove} />
 
       <ul className="basket-list" aria-label="Items in your basket">
         {totals.lines.map(({ product, quantity, lineTotal }) => (
-          <li key={product.id} className="basket-row">
+          <SwipeRow key={product.id} onRemove={() => remove(product.id, 'swipe')}>
             <img className="basket-row__image" src={product.image} alt="" />
             <div className="basket-row__name">
               <Link to={`/product/${product.id}`}>{product.name}</Link>
@@ -73,10 +111,10 @@ export default function Basket() {
               label={`Quantity of ${product.name}`}
             />
             <span className="basket-row__total">{formatPrice(lineTotal)}</span>
-            <Button variant="quiet" onClick={() => remove(product.id)}>
+            <Button variant="quiet" onClick={() => remove(product.id, 'button')}>
               Remove<span className="visually-hidden"> {product.name}</span>
             </Button>
-          </li>
+          </SwipeRow>
         ))}
       </ul>
 

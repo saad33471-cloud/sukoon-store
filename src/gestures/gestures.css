@@ -1,0 +1,80 @@
+/* Touch gestures (Phase 9). Uses tokens.css variables. */
+
+/* Let the page scroll up and down and pinch-zoom as normal, but hand sideways movement to the app,
+   so a sideways swipe reaches our gesture code instead of being taken by the browser. */
+body { touch-action: pan-y pinch-zoom; }
+
+/* ---------- Swipe-back arrow: slides in from the left edge with the finger ---------- */
+.swipe-back {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: 13rem;
+  padding: var(--space-1) var(--space-2) var(--space-1) 7.5rem;
+  border-radius: 0 999px 999px 0;
+  background: var(--color-utility-bar);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+.swipe-back__arrow { font-size: 1.5rem; line-height: 1; }
+.swipe-back__label { font-size: var(--font-size-small); line-height: 1.2; }
+.swipe-back--ready { background: var(--color-accent); }
+
+/* ---------- One-time hints ---------- */
+.gesture-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: var(--space-2) 0;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-card-border);
+  border-left: 5px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+.gesture-hint__icon { font-size: 1.25rem; }
+.gesture-hint__text { flex: 1 1 16rem; font-weight: 500; }
+
+/* ---------- Basket rows that slide left to reveal "Remove" ---------- */
+.swipe-row { position: relative; overflow: hidden; touch-action: pan-y; }
+.swipe-row__reveal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  padding-right: var(--space-3);
+  background: var(--color-error);
+  color: #fff;
+  font-weight: 700;
+}
+.swipe-row .basket-row { position: relative; background: var(--color-surface); }
+.swipe-row--snapping .basket-row { transition: transform 0.2s ease-out; }
+
+/* ---------- Product photo gallery: photo and close-up ---------- */
+.gallery { touch-action: pan-y; }
+.gallery__frame {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+.gallery__track { display: flex; height: 100%; }
+.gallery--snapping .gallery__track { transition: transform 0.25s ease-out; }
+.gallery__view { flex: 0 0 100%; height: 100%; overflow: hidden; }
+.gallery__view img { width: 100%; height: 100%; object-fit: cover; }
+.gallery__controls { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-1); }
+.gallery__label { font-weight: 500; }
+.gallery__arrows { display: flex; gap: var(--space-1); }
+.gallery__arrows .btn { font-size: 1.25rem; padding: 0; }

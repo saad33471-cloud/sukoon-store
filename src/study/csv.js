@@ -24,6 +24,12 @@ function tlxColumns(prefix, tlx) {
   return columns
 }
 
+// Share of attempted swipes that worked (empty when no swipes were attempted)
+function gestureRate(r) {
+  const attempts = (r.gesturesCompleted ?? 0) + (r.gesturesCancelled ?? 0)
+  return attempts ? Math.round(((r.gesturesCompleted ?? 0) / attempts) * 100) / 100 : null
+}
+
 export function resultsCsv(sessions) {
   const rows = []
   for (const s of sessions) {
@@ -65,6 +71,15 @@ export function resultsCsv(sessions) {
         idle_periods_over_10s: r.idlePeriods,
         longest_idle_s: r.longestIdleS,
         rage_clicks: r.rageClicks,
+        gestures_completed: r.gesturesCompleted ?? 0,
+        gestures_cancelled: r.gesturesCancelled ?? 0,
+        gesture_success_rate: gestureRate(r),
+        swipe_backs: r.swipeBacks ?? 0,
+        removes_by_swipe: r.removesBySwipe ?? 0,
+        removes_by_button: r.removesByButton ?? 0,
+        photo_changes_by_swipe: r.photoChangesBySwipe ?? 0,
+        photo_changes_by_button: r.photoChangesByButton ?? 0,
+        gesture_hints_shown: r.gestureHintsShown ?? 0,
         answer: r.answer,
         answer_correct: r.answerCorrect === null ? null : r.answerCorrect ? 1 : 0,
         paas_effort_1to9: r.paas,

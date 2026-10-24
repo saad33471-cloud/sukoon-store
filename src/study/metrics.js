@@ -1,6 +1,8 @@
 // Turns one task's event log into the measures from the paper and strategy §5C:
 //   performance: completion time, success (true/false rate), error count
 //   behaviour:   clicks, page views, Back presses, pauses > 10 s, rage clicks
+//   gestures:    completed vs cancelled swipes (the gesture true/false rate), and for removing items and
+//                changing photos, how many times a swipe vs a button was used
 // and maps them to the paper's Low / Medium / High load bands (O'Donnell & Eggemeier, 1986).
 
 export function computeTaskMetrics(events, task) {
@@ -12,6 +14,10 @@ export function computeTaskMetrics(events, task) {
   const wrongItemsAdded = target
     ? ofType('basket_add').filter((e) => !target.includes(e.productId)).length
     : 0
+
+  const gestures = ofType('gesture')
+  const completed = gestures.filter((e) => e.outcome === 'completed')
+  const byMethod = (type, method) => ofType(type).filter((e) => e.method === method).length
 
   return {
     clicks: clicks.length,
@@ -25,6 +31,14 @@ export function computeTaskMetrics(events, task) {
     idlePeriods: idles.length, // pauses of more than 10 seconds (hesitation)
     longestIdleS: idles.length ? round1(Math.max(...idles.map((e) => e.ms)) / 1000) : 0,
     rageClicks: countRageClicks(clicks),
+    gesturesCompleted: completed.length,
+    gesturesCancelled: gestures.length - completed.length,
+    swipeBacks: completed.filter((e) => e.gesture === 'swipe_back').length,
+    removesBySwipe: byMethod('remove_item', 'swipe'),
+    removesByButton: byMethod('remove_item', 'button'),
+    photoChangesBySwipe: byMethod('photo_change', 'swipe'),
+    photoChangesByButton: byMethod('photo_change', 'button'),
+    gestureHintsShown: ofType('gesture_hint').filter((e) => e.action === 'shown').length,
   }
 }
 

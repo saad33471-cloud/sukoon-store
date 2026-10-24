@@ -14,6 +14,7 @@ import { StudyProvider } from './study/StudyProvider.jsx'
 import './study/study.css'
 import './design/conventional.css'
 import { DesignProvider } from './design/DesignProvider.jsx'
+import { GestureProvider } from './gestures/GestureProvider.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -27,7 +28,10 @@ createRoot(document.getElementById('root')).render(
           <StudyProvider>
             {/* DesignProvider switches between the low-load store and the conventional baseline */}
             <DesignProvider>
-              <App />
+              {/* GestureProvider: swipe right to go back, and the one-time gesture hints */}
+              <GestureProvider>
+                <App />
+              </GestureProvider>
             </DesignProvider>
           </StudyProvider>
         </CheckoutProvider>

@@ -9,6 +9,7 @@ import { formatPrice } from '../utils/format.js'
 import Breadcrumb from '../components/Breadcrumb.jsx'
 import Button from '../components/Button.jsx'
 import QuantityStepper from '../components/QuantityStepper.jsx'
+import ProductGallery from '../components/ProductGallery.jsx'
 import NotFound from './NotFound.jsx'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import { useFeature } from '../design/designStore.js'
@@ -39,9 +40,7 @@ export default function Product() {
       />
 
       <div className="product-detail">
-        <div className="product-detail__image">
-          <img src={product.image} alt={`${product.name}, ${product.size}`} />
-        </div>
+        <ProductGallery product={product} />
 
         <div>
           <h1>{product.name}</h1>

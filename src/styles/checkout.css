@@ -220,6 +220,7 @@
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
 }
-.basket-row { border-bottom: 1px solid var(--color-card-border); }
-.basket-row:first-child { border-top: 0; }
-.basket-row:last-child { border-bottom: 0; }
+/* Each item is now a .swipe-row (Phase 9) holding the .basket-row grid, so the dividers sit on .swipe-row */
+.basket-row, .basket-row:first-child { border: 0; }
+.swipe-row { border-bottom: 1px solid var(--color-card-border); }
+.swipe-row:last-child { border-bottom: 0; }

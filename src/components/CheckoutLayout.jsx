@@ -6,6 +6,8 @@
 import { Navigate, Outlet } from 'react-router-dom'
 import Header from './Header.jsx'
 import StudyTaskBar from '../study/StudyTaskBar.jsx'
+import GestureHint from '../gestures/GestureHint.jsx'
+import { useGestures } from '../gestures/gestureStore.js'
 import ConventionalHeader from '../design/ConventionalHeader.jsx'
 import ConventionalExtras from '../design/ConventionalExtras.jsx'
 import { useFeature } from '../design/designStore.js'
@@ -17,6 +19,7 @@ export default function CheckoutLayout() {
   const { count } = useBasket()
   const { placedOrderId } = useCheckout()
   const conventionalNav = useFeature('iconNav')
+  const { canGoBack } = useGestures()
   useScrollToTop()
 
   if (placedOrderId) return <Navigate to={`/orders/${placedOrderId}`} replace state={{ justPlaced: true }} />
@@ -26,6 +29,7 @@ export default function CheckoutLayout() {
     <>
       {conventionalNav ? <ConventionalHeader basketCount={count} /> : <Header minimal />}
       <main className="container checkout" id="main">
+        <GestureHint id="back" when={canGoBack} />
         <Outlet />
       </main>
       <ConventionalExtras />

@@ -455,7 +455,8 @@ def order_check(person):
     first, second = wide[1], wide[2]
     r = paired_test(second, first, log=True)  # positive = faster in part 2 (practice)
     return (f"Order effect: part 1 mean {first.mean():.1f} s vs part 2 {second.mean():.1f} s per task; {stat_text(r)}. "
-            + ("Significant: add order as a factor (mixed-effects model) before interpreting H1." if r["p"] < ALPHA
+            + ("Not testable yet: needs more participants." if np.isnan(r["p"])
+               else "Significant: add order as a factor (mixed-effects model) before interpreting H1." if r["p"] < ALPHA
                else "Not significant: counterbalancing is enough."))
 
 

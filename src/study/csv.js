@@ -45,9 +45,12 @@ export function resultsCsv(sessions) {
         task_type: r.taskType, // T1–T4: pairs the A and B versions for within-subjects comparison
         session_started: s.createdAt,
         age_band: p.ageBand,
+        gender: p.gender,
         online_shopping: p.onlineShopping,
         computer_use: p.computerUse,
+        smartphone_use: p.smartphoneUse,
         reading_glasses: p.readingGlasses,
+        education: p.education,
         confidence_1to5: p.confidence,
         motivation_mean_1to5: p.motivationMean,
         digit_span_forward: s.digitSpan?.forward ?? null,

@@ -51,9 +51,14 @@ def main():
         skill = rng.normal(0, 0.25)  # some people are simply faster
         profile = {
             "age_band": rng.choice(["60–64", "65–69", "70–74", "75–79", "80 or older"], p=[0.3, 0.3, 0.2, 0.15, 0.05]),
+            "gender": rng.choice(["A woman", "A man", "Prefer not to say"], p=[0.48, 0.48, 0.04]),
             "online_shopping": rng.choice(["Never", "Once or twice", "A few times a year", "About once a month", "Every week"]),
             "computer_use": rng.choice(["Never", "Less than once a week", "Every week", "Every day"]),
+            "smartphone_use": rng.choice(["I do not have one", "Less than once a week", "Every week", "Every day"],
+                                         p=[0.1, 0.1, 0.2, 0.6]),
             "reading_glasses": rng.choice(["Yes", "No"], p=[0.8, 0.2]),
+            "education": rng.choice(["No formal schooling", "Primary or middle school", "Matric or Intermediate",
+                                     "Bachelor's degree", "Master's degree or higher"], p=[0.05, 0.15, 0.35, 0.3, 0.15]),
             "confidence_1to5": int(rng.integers(1, 6)),
             "motivation_mean_1to5": round(float(rng.uniform(2, 5)), 2),
         }

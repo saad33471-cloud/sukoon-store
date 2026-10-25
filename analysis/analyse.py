@@ -47,8 +47,12 @@ BANDS = ["Low", "Medium", "High"]
 OPTION_ORDER = {
     "age_band": ["60–64", "65–69", "70–74", "75–79", "80 or older"],
     "online_shopping": ["Never", "Once or twice", "A few times a year", "About once a month", "Every week"],
+    "gender": ["A woman", "A man", "Prefer not to say"],
     "computer_use": ["Never", "Less than once a week", "Every week", "Every day"],
+    "smartphone_use": ["I do not have one", "Less than once a week", "Every week", "Every day"],
     "reading_glasses": ["Yes", "No"],
+    "education": ["No formal schooling", "Primary or middle school", "Matric or Intermediate", "Bachelor's degree",
+                  "Master's degree or higher"],
 }
 
 # Chart look: everything grey except the low-load store, which is the one the findings are about
@@ -224,13 +228,16 @@ def table1_profile(df):
     rows = []
     for column, label in [
         ("age_band", "Age"),
+        ("gender", "Gender"),
         ("online_shopping", "Bought online before"),
         ("computer_use", "Uses a computer"),
+        ("smartphone_use", "Uses a smartphone"),
         ("reading_glasses", "Wears reading glasses"),
+        ("education", "Education"),
         ("counterbalance_order", "Counterbalancing order"),
     ]:
-        if column not in people:
-            continue
+        if column not in people or people[column].isna().all():
+            continue  # e.g. sessions recorded before the question was added
         counts = people[column].value_counts()
         order = OPTION_ORDER.get(column, sorted(counts.index))
         counts = counts.reindex([o for o in order if o in counts.index] + [o for o in counts.index if o not in order])

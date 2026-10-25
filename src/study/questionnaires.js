@@ -9,6 +9,11 @@ export const PROFILE_QUESTIONS = [
     options: ['60–64', '65–69', '70–74', '75–79', '80 or older'],
   },
   {
+    id: 'gender',
+    question: 'Are you…',
+    options: ['A woman', 'A man', 'Prefer not to say'],
+  },
+  {
     id: 'onlineShopping',
     question: 'How often have you bought things on the internet?',
     options: ['Never', 'Once or twice', 'A few times a year', 'About once a month', 'Every week'],
@@ -19,9 +24,19 @@ export const PROFILE_QUESTIONS = [
     options: ['Never', 'Less than once a week', 'Every week', 'Every day'],
   },
   {
+    id: 'smartphoneUse',
+    question: 'How often do you use a smartphone?',
+    options: ['I do not have one', 'Less than once a week', 'Every week', 'Every day'],
+  },
+  {
     id: 'readingGlasses',
     question: 'Do you usually wear glasses for reading?',
     options: ['Yes', 'No'],
+  },
+  {
+    id: 'education',
+    question: 'What is the highest level of education you finished?',
+    options: ['No formal schooling', 'Primary or middle school', 'Matric or Intermediate', "Bachelor's degree", "Master's degree or higher"],
   },
 ]
 

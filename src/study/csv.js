@@ -1,5 +1,5 @@
 // CSV export for analysis in Excel, SPSS, R or Python.
-//   results.csv - one row per participant per task, with their profile, digit span, measures and ratings
+//   results.csv - one row per participant per task, with their profile, measures and ratings
 //   events.csv  - every logged event, for detailed behaviour analysis
 import { getTask } from './tasks.js'
 import { errorCount, loadBand } from './metrics.js'
@@ -53,8 +53,6 @@ export function resultsCsv(sessions) {
         education: p.education,
         confidence_1to5: p.confidence,
         motivation_mean_1to5: p.motivationMean,
-        digit_span_forward: s.digitSpan?.forward ?? null,
-        digit_span_backward: s.digitSpan?.backward ?? null,
         task_id: r.taskId,
         task_order: r.order,
         outcome: r.outcome,

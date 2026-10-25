@@ -12,7 +12,7 @@ Usage (from the sukoon-store folder):
 Output:
   report.md             Tables 1-4, the hypothesis tests and the checks, ready to copy into the report
   table1..4 *.csv       the same tables for Excel
-  figure1..6 *.png      the planned figures
+  figure1..5 *.png      the planned figures
 
 Needs: pandas, scipy, matplotlib  (python -m pip install -r analysis/requirements.txt)
 """
@@ -148,17 +148,6 @@ def mcnemar(df):
     return {"pairs": len(wide), "only_low": only_low, "only_conv": only_conv, "p": p, "odds_ratio": odds}
 
 
-def correlation(x, y):
-    """Pearson, or Spearman when either variable is clearly not normal."""
-    ok = x.notna() & y.notna()
-    x, y = x[ok], y[ok]
-    if len(x) < 4:
-        return {"n": len(x), "test": "too few values", "r": np.nan, "p": np.nan}
-    normal = stats.shapiro(x).pvalue >= ALPHA and stats.shapiro(y).pvalue >= ALPHA
-    r = stats.pearsonr(x, y) if normal else stats.spearmanr(x, y)
-    return {"n": len(x), "test": "Pearson r" if normal else "Spearman rho", "r": float(r.statistic), "p": float(r.pvalue)}
-
-
 def holm(pvalues):
     """Holm correction: controls the chance of any false positive across a family of tests."""
     p = np.asarray(pvalues, dtype=float)
@@ -246,8 +235,6 @@ def table1_profile(df):
     for column, label in [
         ("confidence_1to5", "Confidence with shopping sites (1-5)"),
         ("motivation_mean_1to5", "Motivation (1-5)"),
-        ("digit_span_forward", "Digit span forward"),
-        ("digit_span_backward", "Digit span backward"),
     ]:
         if column in people and people[column].notna().any():
             rows.append([label, "mean (SD)", fmt_mean_sd(people[column].mean(), people[column].std()), ""])
@@ -458,30 +445,6 @@ def figure5_tlx(person, out):
     save(fig, out, "figure5_tlx_dimensions.png")
 
 
-def figure6_working_memory(h4_data, h4, out):
-    x, y = h4_data["digit_span_total"], h4_data["time_saved_s"]
-    ok = x.notna() & y.notna()
-    if ok.sum() < 3 or np.isnan(h4["r"]):
-        return
-    fig, ax = plt.subplots(figsize=(6.5, 4.5))
-    ax.scatter(x[ok], y[ok], color=ACCENT, s=24)
-    ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
-    slope, intercept = np.polyfit(x[ok], y[ok], 1)
-    xs = np.linspace(x[ok].min(), x[ok].max(), 2)
-    ax.plot(xs, slope * xs + intercept, color=QUIET, linestyle="--", linewidth=1)
-    ax.axhline(0, color=LIGHT_GREY, linewidth=1)
-    ax.set_xlabel("Digit span, forward + backward (longest sequence)")
-    ax.set_ylabel("Time saved on low-load (s per task)")
-    ax.xaxis.label.set_color(QUIET)
-    if h4["p"] >= ALPHA:
-        title = "No clear link between working memory and time saved"
-    else:
-        title = f"{'Lower' if h4['r'] < 0 else 'Higher'} working memory, more time saved on low-load"
-    style(ax, title,
-          f"{h4['test']} = {h4['r']:.2f}, p {fmt_p_eq(h4['p'])}, n = {h4['n']} · above 0 = faster on low-load · dashed = trend")
-    save(fig, out, "figure6_working_memory.png")
-
-
 # ---------------------------------------------------------------- checks
 
 
@@ -543,15 +506,6 @@ def main():
     low_p, conv_p = paired(person, "paas")
     h3p = paired_test(low_p, conv_p)
 
-    people = df.groupby("participant_id").first()
-    h4_data = pd.DataFrame(
-        {
-            "digit_span_total": people["digit_span_forward"] + people["digit_span_backward"],
-            "time_saved_s": conv_t - low_t,
-        }
-    )
-    h4 = correlation(h4_data["digit_span_total"], h4_data["time_saved_s"])
-
     # Tables
     t1, n = table1_profile(df)
     t2 = table2_tasks(df)
@@ -566,7 +520,6 @@ def main():
     figure3_success(df, out)
     figure4_load_bands(df, out)
     figure5_tlx(person, out)
-    figure6_working_memory(h4_data, h4, out)
 
     # Checks
     odd = outliers(df)
@@ -604,10 +557,6 @@ def main():
     lines += [
         f"- **H3 mental effort (Paas):** low-load {h3p['mean_low']:.1f} vs conventional {h3p['mean_conv']:.1f}. "
         f"{stat_text(h3p)}. **{verdict(h3p['p'], h3p['mean_low'] < h3p['mean_conv'])}**",
-        f"- **H4 working memory:** digit span vs time saved, "
-        + (f"{h4['test']} = {h4['r']:.2f}, p {fmt_p_eq(h4['p'])}, n = {h4['n']}. " if not np.isnan(h4["r"])
-           else f"needs at least 4 participants (n = {h4['n']}). ")
-        + f"**{verdict(h4['p'], h4['r'] < 0, 'correlation')}** (H4 expects a negative r: lower span, more time saved)",
         "",
         "## Checks",
         "",

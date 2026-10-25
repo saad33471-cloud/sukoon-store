@@ -25,9 +25,9 @@ Everything is written to `analysis/output/`:
 
 | File | What it is |
 | --- | --- |
-| `report.md` | H1-H4 results in words, the checks (order, task sets, outliers) and Tables 1-4 |
+| `report.md` | H1-H3 results in words, the checks (order, task sets, outliers) and Tables 1-4 |
 | `table1..4 *.csv` | The same tables for Excel |
-| `figure1..6 *.png` | Figures 1-6 from the report plan |
+| `figure1..5 *.png` | Figures 1-5 from the report plan |
 
 ## Trying it before real data exists
 

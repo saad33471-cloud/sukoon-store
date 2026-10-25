@@ -17,12 +17,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { StudyContext } from './studyStore.js'
 import { setTrackHandler } from './track.js'
-import { getTask, currentTasks } from './tasks.js'
+import { getTask, currentTasks, isSavedAddress } from './tasks.js'
 import { computeTaskMetrics, round1 } from './metrics.js'
 import * as storage from './studyStorage.js'
 import { useBasket } from '../state/basketStore.js'
 import { useCheckout } from '../state/checkoutStore.js'
-import { allOrders, saveOrder } from '../state/ordersStore.js'
+import { allOrders, saveOrder, forgetEnteredAddresses } from '../state/ordersStore.js'
 
 const IDLE_MS = 10000
 
@@ -178,13 +178,12 @@ export function StudyProvider({ children }) {
       timeoutMinutes,
       tlxPerTask,
       createdAt: new Date().toISOString(),
-      // profile -> digit-span -> [ tasks -> tlx -> break ] for each block -> done
+      // profile -> [ tasks -> tlx -> break ] for each block -> done
       stage: 'profile',
       blockIndex: 0,
       taskIndex: 0, // within the current block
       taskPhase: 'intro', // intro -> running -> (question) -> paas -> (task-tlx)
       profile: null,
-      digitSpan: null,
       tasks: [],
       blockTlx: [], // NASA-TLX for each block (each store)
       events: [],
@@ -202,6 +201,7 @@ export function StudyProvider({ children }) {
   }
 
   function leaveSession() {
+    forgetEnteredAddresses(isSavedAddress)
     storage.setActiveId(null)
     setSession(null)
     basket.replace({})
@@ -228,6 +228,9 @@ export function StudyProvider({ children }) {
 
   // outcome: 'finished' (participant says done) | 'gave_up' | 'timeout'
   function endTask(outcome) {
+    // The participant's own address (checkout task) must not stay on the tablet
+    forgetEnteredAddresses(isSavedAddress)
+    checkout.resetAll()
     setSession((s) => {
       const current = s.activeTask
       if (!current) return s

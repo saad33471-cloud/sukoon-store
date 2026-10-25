@@ -41,6 +41,19 @@ export function saveOrder(order) {
   }
 }
 
+// Study privacy: participants type their OWN address in the checkout task. Remove every address that
+// is not the demo shopper's from the saved orders (the order details page then shows no address).
+export function forgetEnteredAddresses(isSavedAddress) {
+  try {
+    const placed = readPlaced()
+    if (!placed.some((o) => o.address && !isSavedAddress(o.address))) return
+    const cleaned = placed.map((o) => (o.address && !isSavedAddress(o.address) ? { ...o, address: null } : o))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned))
+  } catch {
+    // storage blocked: nothing was saved either
+  }
+}
+
 export function newOrderId() {
   return `SK-${Math.floor(10000 + Math.random() * 90000)}`
 }

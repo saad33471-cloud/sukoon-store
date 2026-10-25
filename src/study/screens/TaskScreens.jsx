@@ -11,15 +11,6 @@ export function TaskCard({ task }) {
       {task.instruction.map((line) => (
         <p key={line} className="study-big">{line}</p>
       ))}
-      {task.details && (
-        <dl className="task-card__details">
-          <div><dt>Name</dt><dd>{task.details.name}</dd></div>
-          <div><dt>City</dt><dd>{task.details.city}</dd></div>
-          <div><dt>Area</dt><dd>{task.details.area}</dd></div>
-          <div><dt>House and street</dt><dd>{task.details.street}</dd></div>
-          <div><dt>Mobile number</dt><dd>{task.details.phone}</dd></div>
-        </dl>
-      )}
     </div>
   )
 }

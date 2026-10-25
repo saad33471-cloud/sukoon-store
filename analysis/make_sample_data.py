@@ -47,7 +47,6 @@ def main():
     for i in range(1, args.people + 1):
         pid = f"FAKE{i:02d}"
         order = (i - 1) % 4 + 1
-        span_f, span_b = int(rng.integers(4, 8)), int(rng.integers(3, 6))
         skill = rng.normal(0, 0.25)  # some people are simply faster
         profile = {
             "age_band": rng.choice(["60–64", "65–69", "70–74", "75–79", "80 or older"], p=[0.3, 0.3, 0.2, 0.15, 0.05]),
@@ -64,8 +63,8 @@ def main():
         }
         for block, (condition, task_set) in enumerate(ORDERS[order], start=1):
             conventional = condition == "conventional"
-            # Fake effect: conventional is slower, more so for people with a short digit span
-            slowdown = (0.35 + 0.08 * (8 - span_f - span_b / 2)) if conventional else 0
+            # Fake effect: conventional is slower
+            slowdown = (0.35 + rng.normal(0, 0.1)) if conventional else 0
             practice = -0.1 if block == 2 else 0
             tlx = {d: int(np.clip(round(rng.normal(55 if conventional else 35, 15) / 5) * 5, 0, 100)) for d in TLX}
             tlx_raw = round(sum(tlx.values()) / len(tlx), 1)
@@ -87,8 +86,6 @@ def main():
                         "task_type": task_type,
                         "session_started": "",
                         **profile,
-                        "digit_span_forward": span_f,
-                        "digit_span_backward": span_b,
                         "task_id": f"{task_set}{TASK_IDS[task_type]}",
                         "task_order": n,
                         "outcome": "finished" if success or rng.random() < 0.5 else "gave_up",

@@ -80,32 +80,3 @@ export function rawTlx(values) {
   const scores = TLX_ITEMS.map((item) => values[item.id]).filter((v) => typeof v === 'number')
   return scores.length === TLX_ITEMS.length ? Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10 : null
 }
-
-// Digit span sequences: fixed (not random), so every participant sees exactly the same test.
-// Written for this study (not taken from a published test). Two trials per length.
-export const DIGIT_SPAN = {
-  forward: {
-    practice: '31',
-    trials: [
-      ['582', '694'],
-      ['6439', '7286'],
-      ['42731', '75836'],
-      ['619473', '392487'],
-      ['5917428', '4179386'],
-      ['58192647', '38295174'],
-      ['275816349', '713942568'],
-    ],
-  },
-  backward: {
-    practice: '74',
-    trials: [
-      ['25', '63'],
-      ['419', '286'],
-      ['3279', '1586'],
-      ['61843', '72495'],
-      ['471952', '638217'],
-      ['8129546', '4739182'],
-      ['98136725', '72841596'],
-    ],
-  },
-}

@@ -60,30 +60,33 @@ function changeQuantity(set, { change, keep, changeWords, keepWords, intro }) {
   }
 }
 
-// T3: check out to a given address, paying with Cash on Delivery
-function checkout(set, { basket, basketWords, address }) {
+// T3: check out to the participant's OWN address (familiar details, nothing to copy from a card),
+// paying with Cash on Delivery. The saved address belongs to the demo shopper, so choosing it is not
+// a success. Nothing typed is logged, and the address is erased from the order when the task ends
+// (forgetEnteredAddresses in StudyProvider).
+function checkout(set, { basket, basketWords }) {
   return {
     id: `${set}3-checkout`,
     type: 'T3',
     title: 'Buy what is in your basket',
-    short: 'Order the basket to the address on the card. Pay in cash.',
+    short: 'Order the basket to your own home. Pay in cash.',
     instruction: [
       `Your basket already has ${basketWords} in it.`,
-      'Buy these things. Send them to the address below, and choose to pay in cash when they arrive.',
+      'Buy these things and have them sent to your own home. Write your own name, address and mobile number.',
+      'Choose to pay in cash when they arrive.',
+      'This is only practice: nothing will be delivered, and your details are deleted as soon as the task ends.',
       'When you see that your order is placed, press "I have finished".',
     ],
-    details: address,
     startPath: '/',
     basket,
     expertSeconds: 150,
     check: ({ ordersSince }) =>
-      ordersSince.some(
-        (o) =>
-          o.paymentMethod === 'cod' &&
-          o.address?.city === address.city &&
-          digitsOnly(o.address?.phone ?? '') === digitsOnly(address.phone),
-      ),
+      ordersSince.some((o) => o.paymentMethod === 'cod' && o.address && !isSavedAddress(o.address)),
   }
+}
+
+export function isSavedAddress(address) {
+  return digitsOnly(address.phone ?? '') === digitsOnly(SAVED_ADDRESS.phone) && address.street === SAVED_ADDRESS.street
 }
 
 // T4: find information about an earlier order. The participant's own T3 order (arriving in 2 days)
@@ -140,7 +143,6 @@ export const TASK_SETS = {
     checkout('A', {
       basket: { 'atta-5kg': 1, 'daal-masoor-1kg': 1 },
       basketWords: 'flour and daal',
-      address: { name: 'Nasreen Akhtar', city: 'Rawalpindi', area: 'Satellite Town, Block B', street: 'House 7, Street 14', phone: '0312-3456789' },
     }),
     findInformation('A', {
       orderId: 'SK-30001',
@@ -163,7 +165,6 @@ export const TASK_SETS = {
     checkout('B', {
       basket: { 'sella-rice-5kg': 1, 'daal-chana-1kg': 1 },
       basketWords: 'rice and daal',
-      address: { name: 'Rashid Mehmood', city: 'Multan', area: 'Gulgasht Colony', street: 'House 21, Street 5', phone: '0333-7654321' },
     }),
     findInformation('B', {
       orderId: 'SK-30002',

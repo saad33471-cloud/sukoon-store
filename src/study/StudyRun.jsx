@@ -1,12 +1,11 @@
 // The participant's path through a session, one screen at a time:
-//   profile → digit span → for each task: instructions → (shop) → [answer] → effort rating [→ TLX]
+//   profile → for each task: instructions → (shop) → [answer] → effort rating [→ TLX]
 //   → NASA-TLX for the whole session → thank you
 // The researcher can always step out with the small link at the bottom; the session can be resumed.
 import { Link, Navigate } from 'react-router-dom'
 import { useStudy } from './studyStore.js'
 import { getTask, currentTasks } from './tasks.js'
 import ProfileForm from './screens/ProfileForm.jsx'
-import DigitSpan from './screens/DigitSpan.jsx'
 import { TaskIntro, TaskQuestion, PaasScale, NasaTlx } from './screens/TaskScreens.jsx'
 import Button from '../components/Button.jsx'
 import { usePageTitle } from '../hooks/usePageTitle.js'
@@ -17,10 +16,7 @@ function Screen({ session, study }) {
   const part = twoParts ? `Part ${session.blockIndex + 1} · ` : ''
 
   if (stage === 'profile') {
-    return <ProfileForm onDone={(profile) => study.update({ profile, stage: 'digit-span' })} />
-  }
-  if (stage === 'digit-span') {
-    return <DigitSpan onDone={(digitSpan) => study.update({ digitSpan, stage: 'tasks' })} />
+    return <ProfileForm onDone={(profile) => study.update({ profile, stage: 'tasks' })} />
   }
   if (stage === 'tasks') {
     if (taskPhase === 'intro') {

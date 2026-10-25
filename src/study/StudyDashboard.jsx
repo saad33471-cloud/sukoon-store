@@ -14,7 +14,6 @@ import { usePageTitle } from '../hooks/usePageTitle.js'
 
 const STAGE_NAMES = {
   profile: 'Questions about them',
-  'digit-span': 'Digit span test',
   tasks: 'Doing tasks',
   tlx: 'Workload questionnaire',
   break: 'Break between parts',

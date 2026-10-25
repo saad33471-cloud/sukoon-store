@@ -235,10 +235,17 @@ export function StudyProvider({ children }) {
       const current = s.activeTask
       if (!current) return s
       const task = getTask(current.taskId)
-      const endedAt = Date.now()
-      const events = [...s.events, { t: endedAt, taskId: task.id, type: 'task_end', outcome, path: window.location.pathname }]
-      const metrics = computeTaskMetrics(events.filter((e) => e.taskId === task.id), task)
-      const goalMet = Boolean(current.firstSuccessAt)
+      // A timed-out task ends AT the time limit. The timer can fire late (a sleeping tablet or a background
+      // tab pauses it), and the time spent away must not count as task time; nor do actions after the limit.
+      const limitAt = current.startedAt + (s.timeoutMinutes ?? 5) * 60000
+      const endedAt = outcome === 'timeout' ? Math.min(Date.now(), limitAt) : Date.now()
+      const taskEnd = { t: endedAt, taskId: task.id, type: 'task_end', outcome, path: window.location.pathname }
+      const events = [...s.events, taskEnd]
+      const metrics = computeTaskMetrics(
+        events.filter((e) => e.taskId === task.id && e.t <= endedAt),
+        task,
+      )
+      const goalMet = Boolean(current.firstSuccessAt) && current.firstSuccessAt <= endedAt
       const block = s.blocks[s.blockIndex]
       const result = {
         taskId: task.id,

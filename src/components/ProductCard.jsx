@@ -46,7 +46,7 @@ export default function ProductCard({ product, quantityInBasket = 0, onAdd }) {
         Add to basket
       </Button>
 
-      {/* role="status" makes screen readers announce the change. The message stays (no 3-second toast). */}
+      {/* role="status" makes screen readers announce the change. The badge stays on the photo (no 3-second toast). */}
       <p role="status" className="product-card__status">
         {quantityInBasket > 0 && !toastFeedback && (
           <span className="product-card__added">✓ {quantityInBasket} in your basket</span>

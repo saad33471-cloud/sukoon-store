@@ -31,7 +31,7 @@ function LowLoadHome() {
         <ul className="welcome__facts">
           <li>Pay in cash when it arrives</li>
           <li>Free delivery over {formatPrice(FREE_DELIVERY_FROM)}</li>
-          <li>Help: <a href="tel:080012345">0800-12345</a></li>
+          <li className="welcome__help">Help: <a href="tel:080012345">0800-12345</a></li>
         </ul>
       </section>
 

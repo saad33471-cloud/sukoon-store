@@ -64,9 +64,11 @@ export default function Header({ basketCount = 0, minimal = false }) {
                   type="button"
                   className={`text-size__btn text-size__btn--${option.id}`}
                   aria-pressed={textSize === option.id}
+                  aria-label={`${option.label} text`}
                   onClick={() => setTextSize(option.id)}
                 >
-                  {option.label}
+                  <span className="text-size__long">{option.label}</span>
+                  <span className="text-size__short" aria-hidden="true">{option.short}</span>
                 </button>
               ))}
             </span>

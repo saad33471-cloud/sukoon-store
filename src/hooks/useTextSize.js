@@ -2,10 +2,11 @@
 // All sizes in tokens.css are in rem, so changing the root font size scales the whole site.
 import { useEffect, useState } from 'react'
 
+// short: the label shown on phones, where the full words don't fit on one line
 export const TEXT_SIZES = [
-  { id: 'normal', label: 'Normal' },
-  { id: 'large', label: 'Large' },
-  { id: 'largest', label: 'Largest' },
+  { id: 'normal', label: 'Normal', short: 'A' },
+  { id: 'large', label: 'Large', short: 'A+' },
+  { id: 'largest', label: 'Largest', short: 'A++' },
 ]
 
 const STORAGE_KEY = 'sukoon-text-size'

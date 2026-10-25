@@ -54,17 +54,19 @@
   color: var(--color-text);
 }
 
-/* No space is reserved for the "✓ in your basket" line: an empty gap under every button looked
-   like a layout mistake. When the message appears, the cards in that row grow slightly instead. */
-.product-card__status { margin: 0; }
-.product-card__status:empty { margin-top: calc(-1 * var(--space-2)); } /* cancel the flex gap while empty */
+/* "✓ 2 in your basket" sits on the photo's corner as a badge: always visible (no 3-second toast),
+   and it takes no space, so every card in a row keeps its price and button at the same height */
+.product-card { position: relative; }
+.product-card .product-card__status { position: absolute; top: var(--space-1); left: var(--space-1); margin: 0; pointer-events: none; }
 .product-card__added {
   display: block;
-  color: var(--color-success);
-  padding: var(--space-1) var(--space-2);
-  background: var(--color-success-bg);
-  border-radius: var(--radius);
-  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-success);
+  color: #fff;
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
 }
 
 /* Grid for lists of cards: never more than 4 across (strategy §2: 6–8 products per page) */

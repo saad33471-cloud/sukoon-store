@@ -30,7 +30,6 @@ html[data-design='conventional'] .product-grid {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-2);
 }
-html[data-design='conventional'] .product-card__status { min-height: 0; }
 html[data-design='conventional'] .gallery { max-width: 22rem; }
 html[data-design='conventional'] .stepper__btn { font-size: 1rem; }
 html[data-design='conventional'] .site-footer { font-size: var(--font-size-small); }

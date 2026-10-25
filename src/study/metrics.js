@@ -2,7 +2,7 @@
 //   performance: completion time, success (true/false rate), error count
 //   behaviour:   clicks, page views, Back presses, pauses > 10 s, rage clicks
 //   gestures:    completed vs cancelled swipes (the gesture true/false rate), and for removing items and
-//                changing photos, how many times a swipe vs a button was used
+//                changing photos and zooming, how many times a gesture vs a button was used
 // and maps them to the paper's Low / Medium / High load bands (O'Donnell & Eggemeier, 1986).
 
 export function computeTaskMetrics(events, task) {
@@ -38,6 +38,8 @@ export function computeTaskMetrics(events, task) {
     removesByButton: byMethod('remove_item', 'button'),
     photoChangesBySwipe: byMethod('photo_change', 'swipe'),
     photoChangesByButton: byMethod('photo_change', 'button'),
+    zoomsByGesture: ofType('photo_zoom').filter((e) => e.method !== 'button').length, // double-tap or pinch
+    zoomsByButton: byMethod('photo_zoom', 'button'),
     gestureHintsShown: ofType('gesture_hint').filter((e) => e.action === 'shown').length,
   }
 }

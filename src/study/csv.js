@@ -79,6 +79,8 @@ export function resultsCsv(sessions) {
         removes_by_button: r.removesByButton ?? 0,
         photo_changes_by_swipe: r.photoChangesBySwipe ?? 0,
         photo_changes_by_button: r.photoChangesByButton ?? 0,
+        zooms_by_gesture: r.zoomsByGesture ?? 0,
+        zooms_by_button: r.zoomsByButton ?? 0,
         gesture_hints_shown: r.gestureHintsShown ?? 0,
         answer: r.answer,
         answer_correct: r.answerCorrect === null ? null : r.answerCorrect ? 1 : 0,

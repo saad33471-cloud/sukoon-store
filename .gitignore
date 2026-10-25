@@ -28,3 +28,8 @@ dist-ssr
 
 # Local tool settings (contain paths specific to this computer)
 .claude/
+
+# Analysis output and fake test data (made from participant data, or fake)
+analysis/output/
+analysis/sample/
+__pycache__/

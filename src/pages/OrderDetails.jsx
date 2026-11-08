@@ -16,6 +16,7 @@ import AddressBlock from '../components/AddressBlock.jsx'
 import PaymentSummary from '../components/PaymentSummary.jsx'
 import Button from '../components/Button.jsx'
 import NotFound from './NotFound.jsx'
+import { useSpeak } from '../hooks/useSpokenFeedback.js'
 
 export default function OrderDetails() {
   const { id } = useParams()
@@ -23,12 +24,18 @@ export default function OrderDetails() {
   const justPlaced = location.state?.justPlaced === true
   const order = getOrder(id)
   const { placedOrderId, acknowledgeOrder } = useCheckout()
+  const speak = useSpeak()
   usePageTitle(order ? (justPlaced ? 'Order placed' : `Order ${order.id}`) : 'Page not found')
 
   // The hand-over from checkout is complete
   useEffect(() => {
     if (placedOrderId) acknowledgeOrder()
   }, [placedOrderId, acknowledgeOrder])
+
+  // Spoken confirmation, once, when the order has just been placed
+  useEffect(() => {
+    if (justPlaced && order) speak(`Thank you. Your order is placed. Your order number is ${order.id.split('').join(' ')}.`)
+  }, [justPlaced, order?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!order) return <NotFound />
 

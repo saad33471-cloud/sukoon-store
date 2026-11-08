@@ -3,6 +3,10 @@
 //   behaviour:   clicks, page views, Back presses, pauses > 10 s, rage clicks
 //   gestures:    completed vs cancelled swipes (the gesture true/false rate), and for removing items and
 //                changing photos and zooming, how many times a gesture vs a button was used
+//   Norman's stages (docs/COGNITIVE_MODEL.md): behavioural signs of the two "gulfs"
+//     gulf of execution  - time to first action (perceive, understand, decide before acting), Help visits
+//     gulf of evaluation - time from reaching the goal to saying "I have finished", pages visited after
+//                          the goal was reached (re-checking), and false finishes (said done, but was not)
 // and maps them to the paper's Low / Medium / High load bands (O'Donnell & Eggemeier, 1986).
 
 export function computeTaskMetrics(events, task) {
@@ -14,6 +18,13 @@ export function computeTaskMetrics(events, task) {
   const wrongItemsAdded = target
     ? ofType('basket_add').filter((e) => !target.includes(e.productId)).length
     : 0
+
+  // Norman's stages. Shopping clicks and keyboard activations both count as a first action.
+  const start = ofType('task_start')[0]?.t
+  const end = ofType('task_end')[0]
+  const firstAction = events.find((e) => e.type === 'click' || e.type === 'activate')
+  const success = ofType('success_reached')[0]
+  const goalChecked = Boolean(task.check) // information tasks are scored from the answer instead
 
   const gestures = ofType('gesture')
   const completed = gestures.filter((e) => e.outcome === 'completed')
@@ -41,6 +52,13 @@ export function computeTaskMetrics(events, task) {
     zoomsByGesture: ofType('photo_zoom').filter((e) => e.method !== 'button').length, // double-tap or pinch
     zoomsByButton: byMethod('photo_zoom', 'button'),
     gestureHintsShown: ofType('gesture_hint').filter((e) => e.action === 'shown').length,
+    // Gulf of execution
+    timeToFirstActionS: start !== undefined && firstAction ? round1((firstAction.t - start) / 1000) : null,
+    helpViews: ofType('page_view').filter((e) => e.path.startsWith('/help')).length,
+    // Gulf of evaluation (only for tasks whose goal is checked automatically, and only once it was met)
+    successToFinishS: success && end?.outcome === 'finished' ? round1((end.t - success.t) / 1000) : null,
+    pageViewsAfterSuccess: success ? ofType('page_view').filter((e) => e.t > success.t).length : null,
+    falseFinish: goalChecked && end ? end.outcome === 'finished' && !success : null,
   }
 }
 

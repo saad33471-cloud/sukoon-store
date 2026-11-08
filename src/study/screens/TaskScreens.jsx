@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import Button from '../../components/Button.jsx'
 import RadioCard from '../../components/RadioCard.jsx'
-import { PAAS_LABELS, TLX_ITEMS } from '../questionnaires.js'
+import { PAAS_LABELS, TLX_ITEMS, AGREE_SCALE, STAGE_STATEMENTS } from '../questionnaires.js'
 
 // The task card: also shown again from the task bar ("Show the task again")
 export function TaskCard({ task }) {
@@ -114,6 +114,39 @@ export function NasaTlx({ title, onDone }) {
           value={values[item.id]}
           onChange={(v) => setValues((current) => ({ ...current, [item.id]: v }))}
         />
+      ))}
+      <div className="checkout-actions__buttons">
+        <Button onClick={() => onDone(values)} disabled={!complete} className="checkout-actions__continue">Continue</Button>
+      </div>
+    </>
+  )
+}
+
+// Norman's stages, once per store: six statements, each answered on the same 5-point agree scale as the
+// profile questions (big cards with words, nothing typed).
+export function StageRatings({ title, onDone }) {
+  const [values, setValues] = useState({})
+  const complete = STAGE_STATEMENTS.every((item) => typeof values[item.id] === 'number')
+  return (
+    <>
+      <h1>{title}</h1>
+      <p>How much do you agree? There are no right or wrong answers.</p>
+      {STAGE_STATEMENTS.map((item) => (
+        <fieldset key={item.id} className="choice-group study-question">
+          <legend className="choice-group__legend">“{item.statement}”</legend>
+          <div className="agree-scale">
+            {AGREE_SCALE.map((label, index) => (
+              <RadioCard
+                key={label}
+                name={`stage-${item.id}`}
+                value={index + 1}
+                checked={values[item.id] === index + 1}
+                onChange={(v) => setValues((current) => ({ ...current, [item.id]: v }))}
+                title={label}
+              />
+            ))}
+          </div>
+        </fieldset>
       ))}
       <div className="checkout-actions__buttons">
         <Button onClick={() => onDone(values)} disabled={!complete} className="checkout-actions__continue">Continue</Button>

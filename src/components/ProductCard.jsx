@@ -11,16 +11,19 @@ import { formatPrice } from '../utils/format.js'
 import './ProductCard.css'
 import { useFeature } from '../design/designStore.js'
 import { showToast } from '../design/toast.js'
+import { useSpeak } from '../hooks/useSpokenFeedback.js'
 
 export default function ProductCard({ product, quantityInBasket = 0, onAdd }) {
   const [busy, setBusy] = useState(false)
   const toastFeedback = useFeature('toastFeedback') // conventional: a 3-second toast instead
+  const speak = useSpeak()
 
   async function handleAdd() {
     setBusy(true)
     try {
       await onAdd?.(product)
       if (toastFeedback) showToast(`✓ ${product.name} added to basket`)
+      speak(`${product.name}, ${product.size}, is in your basket.`)
     } finally {
       setBusy(false)
     }

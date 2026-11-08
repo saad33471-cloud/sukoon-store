@@ -10,11 +10,13 @@ import { formatPrice } from '../utils/format.js'
 import { formatDate, fromISODate } from '../utils/dates.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import Button from '../components/Button.jsx'
+import { useSpeak } from '../hooks/useSpokenFeedback.js'
 
 export default function Orders() {
   usePageTitle('My orders')
   const orders = allOrders()
   const { add } = useBasket()
+  const speak = useSpeak()
   const [reordered, setReordered] = useState(null) // id of the order just added to the basket
 
   function orderAgain(order) {
@@ -22,6 +24,7 @@ export default function Orders() {
       if (getProduct(item.productId)) add(item.productId, item.quantity)
     }
     setReordered(order.id)
+    speak('These items are in your basket again.')
   }
 
   return (

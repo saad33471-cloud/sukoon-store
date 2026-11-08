@@ -25,9 +25,14 @@ Everything is written to `analysis/output/`:
 
 | File | What it is |
 | --- | --- |
-| `report.md` | H1-H3 results in words, the checks (order, task sets, outliers) and Tables 1-4 |
-| `table1..4 *.csv` | The same tables for Excel |
-| `figure1..5 *.png` | Figures 1-5 from the report plan |
+| `report.md` | H1-H3 results in words, the checks (order, task sets, outliers) and Tables 1-6 |
+| `table1..6 *.csv` | The same tables for Excel |
+| `figure1..6 *.png` | Figures 1-5 from the report plan, and Figure 6 (Norman's stages) |
+
+Tables 5-6 and Figure 6 are exploratory and come from the cognitive model
+([docs/COGNITIVE_MODEL.md](../docs/COGNITIVE_MODEL.md)): Table 5 tests Norman's stages of action, and Table 6
+compares measured times with the Keystroke-Level Model predictions (`KLM_SECONDS` in `analyse.py`).
+Exports made before these measures were added still work; those parts of the report just stay empty.
 
 ## Trying it before real data exists
 

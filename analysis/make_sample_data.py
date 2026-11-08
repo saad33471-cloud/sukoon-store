@@ -22,6 +22,7 @@ ORDERS = {
     4: [("conventional", "B"), ("low-load", "A")],
 }
 TLX = ["mental", "physical", "temporal", "performance", "effort", "frustration"]
+STAGES = ["perception", "comprehension", "decision", "execution", "feedback", "learning"]
 
 
 def load_band(success, duration, expert, errors):
@@ -68,6 +69,7 @@ def main():
             practice = -0.1 if block == 2 else 0
             tlx = {d: int(np.clip(round(rng.normal(55 if conventional else 35, 15) / 5) * 5, 0, 100)) for d in TLX}
             tlx_raw = round(sum(tlx.values()) / len(tlx), 1)
+            stage_ratings = {s: int(np.clip(round(rng.normal(3 if conventional else 4, 0.8)), 1, 5)) for s in STAGES}
             for n, task_type in enumerate(["T1", "T2", "T3", "T4"], start=1):
                 expert = EXPERT_SECONDS[task_type]
                 duration = round(float(expert * 1.8 * np.exp(skill + slowdown + practice + rng.normal(0, 0.3))), 1)
@@ -76,6 +78,10 @@ def main():
                 form_errors = int(rng.poisson(0.8 if conventional else 0.5)) if task_type == "T3" else 0
                 backs = int(rng.poisson(0.7 if conventional else 0.3))
                 errors = wrong_items + form_errors + backs
+                goal_checked = task_type != "T4"  # T4 is scored from the answer
+                finished = success or rng.random() < 0.5
+                success_to_finish = (round(float(rng.gamma(2, 3 if conventional else 1.5)), 1)
+                                     if goal_checked and success else "")
                 rows.append(
                     {
                         "participant_id": pid,
@@ -88,7 +94,7 @@ def main():
                         **profile,
                         "task_id": f"{task_set}{TASK_IDS[task_type]}",
                         "task_order": n,
-                        "outcome": "finished" if success or rng.random() < 0.5 else "gave_up",
+                        "outcome": "finished" if finished else "gave_up",
                         "success": success,
                         "duration_s": duration,
                         "time_to_success_s": duration if success else "",
@@ -116,12 +122,19 @@ def main():
                         "zooms_by_gesture": int(rng.poisson(0.2)),
                         "zooms_by_button": int(rng.poisson(0.3)),
                         "gesture_hints_shown": 0,
+                        "time_to_first_action_s": round(float(rng.gamma(2, 4 if conventional else 2.5)), 1),
+                        "help_views": int(rng.poisson(0.1)),
+                        "success_to_finish_s": success_to_finish,
+                        "page_views_after_success": int(rng.poisson(0.8 if conventional else 0.3)) if success_to_finish != "" else "",
+                        "false_finish": int(finished and not success) if goal_checked else "",
+                        "spoken_feedback_on": 0,
                         "answer": "",
                         "answer_correct": "",
                         "paas_effort_1to9": int(np.clip(round(rng.normal(5.5 if conventional else 4, 1.5)), 1, 9)),
                         "load_band": load_band(success, duration, expert, errors),
                         **{f"block_tlx_{d}": v for d, v in tlx.items()},
                         "block_tlx_raw": tlx_raw,
+                        **{f"block_stage_{s}_1to5": v for s, v in stage_ratings.items()},
                     }
                 )
 

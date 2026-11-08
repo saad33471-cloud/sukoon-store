@@ -23,6 +23,7 @@ import * as storage from './studyStorage.js'
 import { useBasket } from '../state/basketStore.js'
 import { useCheckout } from '../state/checkoutStore.js'
 import { allOrders, saveOrder, forgetEnteredAddresses } from '../state/ordersStore.js'
+import { setSpokenFeedback, isSpokenFeedbackOn } from '../hooks/useSpokenFeedback.js'
 
 const IDLE_MS = 10000
 
@@ -178,7 +179,7 @@ export function StudyProvider({ children }) {
       timeoutMinutes,
       tlxPerTask,
       createdAt: new Date().toISOString(),
-      // profile -> [ tasks -> tlx -> break ] for each block -> done
+      // profile -> [ tasks -> tlx -> stages -> break ] for each block -> done
       stage: 'profile',
       blockIndex: 0,
       taskIndex: 0, // within the current block
@@ -186,10 +187,12 @@ export function StudyProvider({ children }) {
       profile: null,
       tasks: [],
       blockTlx: [], // NASA-TLX for each block (each store)
+      blockStages: [], // Norman's-stages statements for each block (each store)
       events: [],
       activeTask: null,
     }
     storage.setActiveId(created.id)
+    setSpokenFeedback(false) // every participant starts with the same settings
     setSession(created)
     navigate('/study/run')
   }
@@ -203,6 +206,7 @@ export function StudyProvider({ children }) {
   function leaveSession() {
     forgetEnteredAddresses(isSavedAddress)
     storage.setActiveId(null)
+    setSpokenFeedback(false)
     setSession(null)
     basket.replace({})
     checkout.resetAll()
@@ -262,6 +266,7 @@ export function StudyProvider({ children }) {
         // Information tasks are scored from the answer; others from the goal check
         success: task.question ? false : outcome === 'finished' && goalMet,
         ...metrics,
+        spokenFeedbackOn: isSpokenFeedbackOn(),
         answer: null,
         answerCorrect: null,
         paas: null,
@@ -318,16 +323,24 @@ export function StudyProvider({ children }) {
   function nextTaskOrStage() {
     setSession((s) => {
       if (s.taskIndex + 1 < currentTasks(s).length) return { ...s, taskIndex: s.taskIndex + 1, taskPhase: 'intro' }
-      return s.tlxPerTask ? afterBlock(s) : { ...s, stage: 'tlx' }
+      return { ...s, stage: s.tlxPerTask ? 'stages' : 'tlx' }
     })
   }
 
-  // NASA-TLX for the block just finished (one per store)
+  // NASA-TLX for the block just finished (one per store), then the Norman's-stages statements
   function recordBlockTlx(values) {
     setSession((s) => {
       const blockTlx = [...s.blockTlx]
       blockTlx[s.blockIndex] = values
-      return afterBlock({ ...s, blockTlx })
+      return { ...s, blockTlx, stage: 'stages' }
+    })
+  }
+
+  function recordBlockStages(values) {
+    setSession((s) => {
+      const blockStages = [...(s.blockStages ?? [])] // sessions started before this question have none
+      blockStages[s.blockIndex] = values
+      return afterBlock({ ...s, blockStages })
     })
   }
 
@@ -360,6 +373,7 @@ export function StudyProvider({ children }) {
     recordPaas,
     recordTaskTlx,
     recordBlockTlx,
+    recordBlockStages,
     startNextBlock,
   }
 

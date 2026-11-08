@@ -1,12 +1,12 @@
 // The participant's path through a session, one screen at a time:
 //   profile → for each task: instructions → (shop) → [answer] → effort rating [→ TLX]
-//   → NASA-TLX for the whole session → thank you
+//   → NASA-TLX for the store → Norman's-stages statements for the store → (break → next store) → thank you
 // The researcher can always step out with the small link at the bottom; the session can be resumed.
 import { Link, Navigate } from 'react-router-dom'
 import { useStudy } from './studyStore.js'
 import { getTask, currentTasks } from './tasks.js'
 import ProfileForm from './screens/ProfileForm.jsx'
-import { TaskIntro, TaskQuestion, PaasScale, NasaTlx } from './screens/TaskScreens.jsx'
+import { TaskIntro, TaskQuestion, PaasScale, NasaTlx, StageRatings } from './screens/TaskScreens.jsx'
 import Button from '../components/Button.jsx'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 
@@ -43,6 +43,10 @@ function Screen({ session, study }) {
     const title = twoParts ? `Thinking about the shop in part ${session.blockIndex + 1}` : 'Thinking about all the tasks together'
     // key: a fresh, empty questionnaire for each part
     return <NasaTlx key={session.blockIndex} title={title} onDone={study.recordBlockTlx} />
+  }
+  if (stage === 'stages') {
+    const title = twoParts ? `More about the shop in part ${session.blockIndex + 1}` : 'More about the shop'
+    return <StageRatings key={session.blockIndex} title={title} onDone={study.recordBlockStages} />
   }
   if (stage === 'break') {
     return (

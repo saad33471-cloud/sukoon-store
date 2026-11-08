@@ -3,7 +3,7 @@
 //   events.csv  - every logged event, for detailed behaviour analysis
 import { getTask } from './tasks.js'
 import { errorCount, loadBand } from './metrics.js'
-import { TLX_ITEMS, rawTlx } from './questionnaires.js'
+import { TLX_ITEMS, STAGE_STATEMENTS, rawTlx } from './questionnaires.js'
 
 function cell(value) {
   if (value === null || value === undefined) return ''
@@ -23,6 +23,14 @@ function tlxColumns(prefix, tlx) {
   columns[`${prefix}raw`] = tlx ? rawTlx(tlx) : null
   return columns
 }
+
+function stageColumns(values) {
+  const columns = {}
+  for (const item of STAGE_STATEMENTS) columns[`block_stage_${item.id}_1to5`] = values?.[item.id] ?? null
+  return columns
+}
+
+const flag = (value) => (value === null || value === undefined ? null : value ? 1 : 0)
 
 // Share of attempted swipes that worked (empty when no swipes were attempted)
 function gestureRate(r) {
@@ -83,12 +91,20 @@ export function resultsCsv(sessions) {
         zooms_by_gesture: r.zoomsByGesture ?? 0,
         zooms_by_button: r.zoomsByButton ?? 0,
         gesture_hints_shown: r.gestureHintsShown ?? 0,
+        // Norman's stages: gulf of execution and gulf of evaluation (empty for sessions recorded before)
+        time_to_first_action_s: r.timeToFirstActionS,
+        help_views: r.helpViews,
+        success_to_finish_s: r.successToFinishS,
+        page_views_after_success: r.pageViewsAfterSuccess,
+        false_finish: flag(r.falseFinish),
+        spoken_feedback_on: flag(r.spokenFeedbackOn),
         answer: r.answer,
         answer_correct: r.answerCorrect === null ? null : r.answerCorrect ? 1 : 0,
         paas_effort_1to9: r.paas,
         load_band: loadBand(r, task.expertSeconds),
         ...tlxColumns('task_tlx_', r.tlx),
         ...tlxColumns('block_tlx_', s.blockTlx?.[r.blockOrder - 1]), // workload for this store (part)
+        ...stageColumns(s.blockStages?.[r.blockOrder - 1]), // Norman's-stages statements for this store
       })
     }
   }

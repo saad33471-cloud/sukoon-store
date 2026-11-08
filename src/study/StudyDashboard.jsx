@@ -16,6 +16,7 @@ const STAGE_NAMES = {
   profile: 'Questions about them',
   tasks: 'Doing tasks',
   tlx: 'Workload questionnaire',
+  stages: 'Questions about the shop',
   break: 'Break between parts',
   done: 'Finished',
 }

@@ -17,6 +17,7 @@ export const CONVENTIONAL_FEATURES = {
   iconNav: true, // icon navigation; categories and "My orders" inside hover menus; small header search
   denseGrid: true, // 5-column product grid, 20 products per page, "Just for you" instead of "Buy again"
   toastFeedback: true, // "Added to basket" toast that disappears after 3 seconds
+  plainHelp: true, // "Help centre" with contact details only: no step-by-step guides, no spoken-feedback setting
 }
 
 export const DESIGNS = {

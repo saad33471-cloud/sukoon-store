@@ -21,6 +21,7 @@ import { useGestures } from '../gestures/gestureStore.js'
 import GestureHint from '../gestures/GestureHint.jsx'
 import { GESTURES, SWIPE_REMOVE_DISTANCE } from '../gestures/config.js'
 import { track } from '../study/track.js'
+import { useSpeak } from '../hooks/useSpokenFeedback.js'
 
 // A basket item that can be swiped left to reveal and trigger "Remove"
 function SwipeRow({ onRemove, children }) {
@@ -52,6 +53,7 @@ export default function Basket() {
   usePageTitle('Your basket')
   const { items, setQuantity, replace } = useBasket()
   const navigate = useNavigate()
+  const speak = useSpeak()
   const [removed, setRemoved] = useState(null) // { productId, quantity, position } of the last removed item
 
   const totals = orderTotals(items, 'standard')
@@ -61,6 +63,7 @@ export default function Basket() {
     track('remove_item', { productId, method })
     setRemoved({ productId, quantity: items[productId], position: Object.keys(items).indexOf(productId) })
     setQuantity(productId, 0)
+    speak(`${getProduct(productId)?.name} removed. Press Undo to put it back.`)
   }
 
   // Put the item back in the SAME place in the list (things moving around after Undo is confusing)
@@ -69,6 +72,7 @@ export default function Basket() {
     entries.splice(removed.position, 0, [removed.productId, removed.quantity])
     replace(Object.fromEntries(entries))
     setRemoved(null)
+    speak(`${getProduct(removed.productId)?.name} is back in your basket.`)
   }
 
   const undoMessage = removed && (
@@ -107,7 +111,10 @@ export default function Basket() {
             </div>
             <QuantityStepper
               value={quantity}
-              onChange={(q) => setQuantity(product.id, q)}
+              onChange={(q) => {
+                setQuantity(product.id, q)
+                speak(`${q} ${product.name}.`)
+              }}
               label={`Quantity of ${product.name}`}
             />
             <span className="basket-row__total">{formatPrice(lineTotal)}</span>

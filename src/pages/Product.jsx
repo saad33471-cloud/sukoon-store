@@ -14,6 +14,7 @@ import NotFound from './NotFound.jsx'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import { useFeature } from '../design/designStore.js'
 import { showToast } from '../design/toast.js'
+import { useSpeak } from '../hooks/useSpokenFeedback.js'
 
 export default function Product() {
   const { id } = useParams()
@@ -23,6 +24,7 @@ export default function Product() {
   const { items, add } = useBasket()
   const [quantity, setQuantity] = useState(1)
   const toastFeedback = useFeature('toastFeedback')
+  const speak = useSpeak()
 
   if (!product) return <NotFound />
 
@@ -56,6 +58,7 @@ export default function Product() {
               onClick={() => {
                 add(product.id, quantity)
                 if (toastFeedback) showToast(`✓ ${quantity} × ${product.name} added to basket`)
+                speak(`${quantity} ${product.name} added. You have ${inBasket + quantity} in your basket.`)
               }}
             >
               Add {quantity > 1 ? `${quantity} ` : ''}to basket · {formatPrice(product.price * quantity)}

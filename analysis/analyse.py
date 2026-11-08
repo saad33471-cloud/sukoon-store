@@ -10,9 +10,12 @@ Usage (from the sukoon-store folder):
   python analysis/analyse.py p01.csv p02.csv --out my_dir  -> several exports are combined (duplicates dropped)
 
 Output:
-  report.md             Tables 1-4, the hypothesis tests and the checks, ready to copy into the report
-  table1..4 *.csv       the same tables for Excel
-  figure1..5 *.png      the planned figures
+  report.md             Tables 1-6, the hypothesis tests and the checks, ready to copy into the report
+  table1..6 *.csv       the same tables for Excel
+  figure1..6 *.png      the planned figures
+
+Tables 5-6 and Figure 6 come from the cognitive model (docs/COGNITIVE_MODEL.md): Norman's stages of action
+and the Keystroke-Level Model. They are exploratory, not one of the planned hypotheses H1-H3.
 
 Needs: pandas, scipy, matplotlib  (python -m pip install -r analysis/requirements.txt)
 """
@@ -43,6 +46,18 @@ TLX_DIMENSIONS = {
     "frustration": "Frustration",
 }
 BANDS = ["Low", "Medium", "High"]
+# Norman's-stages statements, one per stage (src/study/questionnaires.js STAGE_STATEMENTS), 1-5, higher = better
+STAGES = {
+    "perception": "Perception",
+    "comprehension": "Comprehension",
+    "decision": "Decision-making",
+    "execution": "Action execution",
+    "feedback": "Feedback",
+    "learning": "Memory and learning",
+}
+# Keystroke-Level Model predictions in seconds, (low-load, conventional), for an expert making no errors.
+# Worked out operator by operator in docs/COGNITIVE_MODEL.md section 5. KEEP THE TWO IN STEP.
+KLM_SECONDS = {"T1": (13.0, 15.65), "T2": (7.95, 10.6), "T3": (61.9, 69.85), "T4": (6.65, 11.95)}
 # Answer options in questionnaire order (src/study/questionnaires.js), so tables are not sorted A-Z
 OPTION_ORDER = {
     "age_band": ["60–64", "65–69", "70–74", "75–79", "80 or older"],
@@ -95,6 +110,18 @@ def per_person(df):
     for dim in TLX_DIMENSIONS:
         col = f"block_tlx_{dim}"
         person[f"tlx_{dim}"] = g[col].first() if col in df else np.nan
+    # Norman's stages (these columns are missing in exports made before they were added)
+    for column, name, how in [
+        ("time_to_first_action_s", "first_action_s", "mean"),
+        ("help_views", "help_views", "sum"),
+        ("success_to_finish_s", "success_to_finish_s", "mean"),
+        ("page_views_after_success", "views_after_success", "mean"),
+        ("false_finish", "false_finishes", "sum"),
+    ]:
+        person[name] = g[column].agg(how) if column in df and df[column].notna().any() else np.nan
+    for stage in STAGES:
+        col = f"block_stage_{stage}_1to5"
+        person[f"stage_{stage}"] = g[col].first() if col in df else np.nan
     return person.reset_index()
 
 
@@ -329,6 +356,77 @@ def table4_gestures(df):
     return pd.DataFrame(rows), note
 
 
+def table5_norman(person):
+    """Norman's stages: behavioural signs of the gulfs of execution and evaluation, then the six ratings.
+    Holm-corrected as one family. 'Better on' says which store did better on that measure."""
+    measures = [
+        ("Execution", "Time to first action (s)", "first_action_s", "lower"),
+        ("Execution", "Help page visits per person", "help_views", "lower"),
+        ("Evaluation", "Goal reached -> 'I have finished' (s)", "success_to_finish_s", "lower"),
+        ("Evaluation", "Pages visited after the goal was reached", "views_after_success", "lower"),
+        ("Evaluation", "False finishes per person (said done, was not)", "false_finishes", "lower"),
+    ] + [("Rating 1-5", label, f"stage_{stage}", "higher") for stage, label in STAGES.items()]
+    rows, pvalues = [], []
+    for gulf, label, column, good in measures:
+        if person[column].isna().all():
+            continue
+        low, conv = paired(person, column)
+        if len(low) == 0:
+            continue
+        r = paired_test(low, conv)
+        if good == "higher":
+            r["effect"] = -r["effect"]  # so a positive effect always means the low-load store did better
+        diff = r["mean_conv"] - r["mean_low"]
+        if diff == 0:
+            better = "-"
+        else:
+            better = CONDITION_NAMES[LOW] if (diff > 0) == (good == "lower") else CONDITION_NAMES[CONV]
+        rows.append({
+            "Stage / gulf": gulf,
+            "Measure": label,
+            "Low-load": fmt_mean_sd(r["mean_low"], r["sd_low"]),
+            "Conventional": fmt_mean_sd(r["mean_conv"], r["sd_conv"]),
+            "Better on": better,
+            "Test": r["test"],
+            "p": r["p"],
+            "Effect size": "-" if np.isnan(r["effect"]) else f"{r['effect_name']} = {r['effect']:.2f}",
+        })
+        pvalues.append(r["p"])
+    table = pd.DataFrame(rows)
+    if len(table):
+        testable = [i for i, p in enumerate(pvalues) if not np.isnan(p)]
+        adjusted = [np.nan] * len(pvalues)
+        if testable:
+            for i, p in zip(testable, holm([pvalues[i] for i in testable])):
+                adjusted[i] = p
+        table["p Holm"] = [fmt_p(p) for p in adjusted]
+        table["p"] = table["p"].map(fmt_p)
+    return table
+
+
+def table6_klm(df):
+    """Keystroke-Level Model prediction vs what participants actually took (median of successful tasks).
+    KLM counts only physical and routine mental steps, so the part of the observed difference it does not
+    predict is time spent perceiving, understanding and deciding: the extraneous load the study is about."""
+    ok = df[df["success"] == 1]
+    rows = []
+    for task, (klm_low, klm_conv) in KLM_SECONDS.items():
+        part = ok[ok["task_type"] == task].groupby("condition")["duration_s"].median()
+        obs_low, obs_conv = part.get(LOW, np.nan), part.get(CONV, np.nan)
+        rows.append({
+            "Task": TASK_NAMES[task],
+            "KLM low-load (s)": f"{klm_low:.1f}",
+            "KLM conventional (s)": f"{klm_conv:.1f}",
+            "Observed low-load (s)": f"{obs_low:.1f}",
+            "Observed conventional (s)": f"{obs_conv:.1f}",
+            "Observed / KLM, low-load": f"{obs_low / klm_low:.1f}x",
+            "Observed / KLM, conventional": f"{obs_conv / klm_conv:.1f}x",
+            "Extra on conventional, KLM (s)": f"{klm_conv - klm_low:+.1f}",
+            "Extra on conventional, observed (s)": f"{obs_conv - obs_low:+.1f}",
+        })
+    return pd.DataFrame(rows)
+
+
 # ---------------------------------------------------------------- figures
 
 
@@ -445,6 +543,26 @@ def figure5_tlx(person, out):
     save(fig, out, "figure5_tlx_dimensions.png")
 
 
+def figure6_stages(person, out):
+    stages = [s for s in STAGES if person[f"stage_{s}"].notna().any()]
+    if not stages:
+        return
+    x = np.arange(len(stages))
+    fig, ax = plt.subplots(figsize=(7.5, 4.5))
+    for offset, condition in [(-0.2, CONV), (0.2, LOW)]:
+        part = person[person["condition"] == condition]
+        means = [part[f"stage_{s}"].mean() for s in stages]
+        bars = ax.bar(x + offset, means, 0.38, color=COLOURS[condition], label=CONDITION_NAMES[condition])
+        ax.bar_label(bars, fmt="%.1f", fontsize=8, color=INK, padding=2)
+    ax.set_xticks(x, [STAGES[s].replace(" ", "\n", 1) for s in stages], fontsize=9)
+    ax.set_ylim(1, 5.6)
+    ax.set_yticks(range(1, 6))
+    ax.set_ylabel("Agreement (1 = strongly disagree, 5 = strongly agree)")
+    ax.legend(frameon=False, fontsize=9, loc="upper left", ncol=2)
+    style(ax, "How easy each stage of action felt in each store", "Norman's stages; higher is better")
+    save(fig, out, "figure6_norman_stages.png")
+
+
 # ---------------------------------------------------------------- checks
 
 
@@ -512,7 +630,10 @@ def main():
     t2 = table2_tasks(df)
     t3 = table3_workload(person)
     t4, gesture_note = table4_gestures(df)
-    for frame, name in [(t1, "table1_participants"), (t2, "table2_task_performance"), (t3, "table3_workload"), (t4, "table4_gestures")]:
+    t5 = table5_norman(person)
+    t6 = table6_klm(df)
+    for frame, name in [(t1, "table1_participants"), (t2, "table2_task_performance"), (t3, "table3_workload"),
+                        (t4, "table4_gestures"), (t5, "table5_norman_stages"), (t6, "table6_klm")]:
         frame.to_csv(out / f"{name}.csv", index=False, encoding="utf-8-sig")
 
     # Figures
@@ -521,6 +642,7 @@ def main():
     figure3_success(df, out)
     figure4_load_bands(df, out)
     figure5_tlx(person, out)
+    figure6_stages(person, out)
 
     # Checks
     odd = outliers(df)
@@ -585,6 +707,22 @@ def main():
         md_table(t4),
         "",
         gesture_note,
+        "",
+        "## Table 5. Norman's stages of action by store (exploratory)",
+        "",
+        md_table(t5) if len(t5) else "No Norman's-stages data in this export (sessions recorded before it was added).",
+        "",
+        "Execution = gulf of execution (getting from the goal to the right action); evaluation = gulf of evaluation "
+        "(telling whether it worked). Ratings are the researcher's own single items, not a validated scale. "
+        "'Goal reached -> I have finished' and 'pages after the goal' cover T1-T3 only (T4 is scored from the answer).",
+        "",
+        "## Table 6. Keystroke-Level Model prediction vs observed time (exploratory)",
+        "",
+        md_table(t6),
+        "",
+        "KLM = an expert making no errors (docs/COGNITIVE_MODEL.md section 5); observed = median of successful tasks. "
+        "Extra time on the conventional store that KLM does not predict was spent perceiving, understanding and "
+        "deciding rather than tapping and typing.",
         "",
         "## Figures",
         "",

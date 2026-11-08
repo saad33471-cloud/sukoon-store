@@ -80,3 +80,16 @@ export function rawTlx(values) {
   const scores = TLX_ITEMS.map((item) => values[item.id]).filter((v) => typeof v === 'number')
   return scores.length === TLX_ITEMS.length ? Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10 : null
 }
+
+// Norman's stages of action (Norman, 2013, The Design of Everyday Things), asked once per store after its
+// NASA-TLX: one statement per stage of the cognitive model (docs/COGNITIVE_MODEL.md), 1-5 on AGREE_SCALE.
+// These are the researcher's own items, written for this study and not a validated scale: report them as
+// such, item by item (no total score is claimed).
+export const STAGE_STATEMENTS = [
+  { id: 'perception', stage: 'Perception', statement: 'I could easily see what I was looking for on the screen.' },
+  { id: 'comprehension', stage: 'Comprehension', statement: 'I understood the words and pictures in this shop.' },
+  { id: 'decision', stage: 'Decision-making', statement: 'I always knew what to press next.' },
+  { id: 'execution', stage: 'Action execution', statement: 'It was easy to press the right thing without mistakes.' },
+  { id: 'feedback', stage: 'Feedback', statement: 'After I pressed something, I could tell whether it had worked.' },
+  { id: 'learning', stage: 'Memory and learning', statement: 'I could use this shop again without help.' },
+]

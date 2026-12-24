@@ -130,5 +130,3 @@ React 19, React Router 7 and Vite 8, deployed on Vercel. Analysis in Python (pan
 Product photos are from Unsplash; see [PHOTO_CREDITS.md](PHOTO_CREDITS.md).
 
 ---
-
-*Note: the participants in this study were simulated users.*
